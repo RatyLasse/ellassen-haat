@@ -25,6 +25,8 @@ If something is unclear, ask one short question instead of guessing.
 - `images/`: photos (create the folder when needed). Resize to max 2000px wide, under 400 KB.
 - `og.png`: the preview image shown when the link is shared in chats.
 - `.github/workflows/deploy.yml`: publishes on every push. It also makes sure phones load the latest CSS/JS.
+- `.github/workflows/lighthouse.yml`: manual quality check (`gh workflow run lighthouse.yml`, then `gh run download -n lighthouse`). Mobile runs 3 times because shared runners are sometimes slow. SEO stays at 63 on purpose: the site is hidden from search engines (`noindex`).
+- Photos: keep them light (WebP, about 720px wide for gallery images) and give `<img>` a width and height.
 
 Always write the couple as **Ella & Lasse** (Ella first).
 
