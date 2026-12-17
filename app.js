@@ -248,7 +248,7 @@ load();
 
 // Old English section links (#day etc.) still land in the right place
 (function () {
-  const old = { top: 'alku', day: 'ohjelma', travel: 'matka', guests: 'vieraat', dresscode: 'pukukoodi', gifts: 'lahjat' }[location.hash.slice(1)];
+  const old = { top: 'alku', day: 'ohjelma', travel: 'matka-ja-majoitus', matka: 'matka-ja-majoitus', guests: 'vieraat', dresscode: 'pukukoodi', gifts: 'lahjat' }[location.hash.slice(1)];
   if (!old) return;
   history.replaceState(null, '', '#' + old);
   document.getElementById(old).scrollIntoView();
