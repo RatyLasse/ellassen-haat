@@ -255,6 +255,42 @@ section > .note { text-align: center; }
   .cards { grid-template-columns: 1fr 1fr; }
   h2 { font-size: 2.8rem; }
 }
+/* ---------- Desktop: use the extra width (phones are unaffected) ---------- */
+@media (min-width: 1000px) {
+  main { max-width: 70rem; padding: 0 2.5rem; font-size: 1.0625rem; }
+  section { padding-top: 6rem; }
+  .intro { font-size: 1.9rem; max-width: 46rem; margin: 0 auto; padding-top: 5.5rem; }
+  .sub { font-size: 1.05rem; margin-bottom: 2.75rem; }
+
+  /* Programme: a wider list with roomier rows */
+  .days { max-width: 54rem; margin: 0 auto 1rem; }
+  .days summary { grid-template-columns: 5rem 1fr auto; padding: 1.25rem 0; }
+  .days .title { font-size: 1.6rem; }
+  .days details p { padding-left: 6rem; padding-right: 3rem; }
+  .days .wedding { padding: 0 1.5rem; margin: .5rem -1.5rem; }
+  .days .timeline { margin-left: 6rem; max-width: 30rem; }
+
+  /* Travel: wider cards, flights card narrower than the Palmezzo card */
+  .cards { grid-template-columns: 2fr 3fr; gap: 1.5rem; align-items: start; }
+  .card { padding: 2rem; }
+  /* All three photos visible at once: one big, two small */
+  .card .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 9.5rem 9.5rem; overflow: visible; margin: -.75rem -.75rem 1.5rem; }
+  .card .gallery img { width: 100%; height: 100%; object-fit: cover; }
+  .card .gallery img:first-child { grid-row: span 2; }
+
+  /* Guest list and RSVP form */
+  .form { max-width: 44rem; margin-left: auto; margin-right: auto; padding: 2rem 2.5rem; }
+
+  /* Dress code: text and tips side by side with the colours */
+  #pukukoodi { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; align-items: start; max-width: 60rem; margin: 0 auto; }
+  #pukukoodi > * { grid-column: 1 / -1; }
+  #pukukoodi .lead { max-width: 40rem; }
+  #pukukoodi .swatch-title { grid-column: 1; grid-row: 4; }
+  #pukukoodi .swatches { grid-column: 1; grid-row: 5; }
+  #pukukoodi .tips { grid-column: 2; grid-row: 4 / span 2; margin: 0; max-width: none; }
+
+  .gifts p { font-size: 1.7rem; max-width: 40rem; margin-left: auto; margin-right: auto; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* RSVP button label: swapped before first paint if this device has already answered */
