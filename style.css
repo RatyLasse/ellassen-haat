@@ -64,7 +64,7 @@ p { margin: 0 0 .75rem; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(to bottom, rgba(18, 28, 26, .62) 0%, rgba(18, 28, 26, .38) 38%, rgba(18, 28, 26, 0) 62%); }
 .hero-text { display: flex; flex-direction: column; align-items: center; }
-.eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: .78rem; margin-bottom: 1rem; opacity: .9; }
+.eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: 1rem; margin-bottom: 1rem; opacity: .9; }
 .hero h1 { font-size: clamp(3.6rem, 16vw, 6.5rem); text-shadow: 0 1px 18px rgba(0,0,0,.25); }
 .amp { font-style: italic; color: var(--sand-dark); }
 .when { font-size: 1.15rem; margin: 1.25rem 0 .5rem; }
