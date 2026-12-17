@@ -41,6 +41,11 @@ p { margin: 0 0 .75rem; }
 }
 .nav .mark { font-family: var(--serif); font-size: 1.2rem; color: var(--ink); text-decoration: none; }
 .nav .links { display: flex; gap: 1.1rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+/* Narrow phones: drop the monogram so all links fit on one line */
+@media (max-width: 480px) {
+  .nav .mark { display: none; }
+  .nav .links { margin: 0; width: 100%; justify-content: space-between; gap: .5rem; }
+}
 .nav .links a { color: var(--muted); text-decoration: none; white-space: nowrap; }
 .nav .links a:hover { color: var(--ink); }
 
