@@ -40,17 +40,18 @@
 <body>
 
 <nav class="nav" aria-label="Osiot">
-  <a class="mark" href="#top">E&nbsp;&amp;&nbsp;L</a>
+  <a class="mark" href="#alku">E&nbsp;&amp;&nbsp;L</a>
+  <!-- Each link goes to the section whose id is the link text in lowercase (ä→a, ö→o), e.g. "Matka" → #matka. Publishing checks this. -->
   <div class="links">
-    <a href="#day">Ohjelma</a>
-    <a href="#travel">Matka</a>
-    <a href="#guests">Vieraat</a>
-    <a href="#dresscode">Pukukoodi</a>
+    <a href="#ohjelma">Ohjelma</a>
+    <a href="#matka">Matka</a>
+    <a href="#vieraat">Vieraat</a>
+    <a href="#pukukoodi">Pukukoodi</a>
   </div>
 </nav>
 
 <!-- ============ ALKU ============ -->
-<header class="hero" id="top">
+<header class="hero" id="alku">
   <img class="hero-photo" src="images/aerial.webp" width="734" height="1345" alt="Palmezzo ylhäältä kuvattuna, aivan turkoosin meren rannassa" fetchpriority="high">
   <div class="hero-text">
     <div class="hero-top">
@@ -61,7 +62,7 @@
     <p class="when">Perjantaina 11.6.2027<br>Trogir, Kroatia</p>
     <p class="countdown" id="countdown"></p>
     <div class="cta">
-      <a class="btn" href="#guests" data-open-form><span class="if-new">Ilmoittaudu</span><span class="if-answered">Muokkaa ilmoittautumista</span></a>
+      <a class="btn" href="#vieraat" data-open-form><span class="if-new">Ilmoittaudu</span><span class="if-answered">Muokkaa ilmoittautumista</span></a>
       <a class="btn ghost" href="ellan-ja-lassen-haat-11-6-2027.ics">Tallenna kalenteriin</a>
     </div>
     </div>
@@ -73,7 +74,7 @@
   <p class="intro">Tule kanssamme Adrianmeren rannalle muutamaksi aurinkoiseksi päiväksi. Lomaillaan yhdessä perheen ja ystävien kanssa, ja keskellä kaikkea juhlitaan häitämme.</p>
 
   <!-- ============ OHJELMA ============ -->
-  <section id="day">
+  <section id="ohjelma">
     <h2>Ohjelma</h2>
 
     <p class="sub">Häät ovat perjantaina. Muiden päivien menoihin voit hypätä mukaan, jos huvittaa.</p>
@@ -126,7 +127,7 @@
   </section>
 
   <!-- ============ MATKA JA MAJOITUS ============ -->
-  <section id="travel">
+  <section id="matka">
     <h2>Matka ja majoitus</h2>
 
     <div class="cards">
@@ -152,7 +153,7 @@
   </section>
 
   <!-- ============ KUKA MILLOIN ============ -->
-  <section id="guests">
+  <section id="vieraat">
     <h2>Kuka milloin</h2>
     <p class="sub">Katso, milloin muut ovat paikalla, ja suunnittele oma reissusi sen mukaan.</p>
 
@@ -228,7 +229,7 @@
        - the tips list
        - inspiration photos: put images in images/dresscode/ and add them to the
          commented-out gallery at the end of this section -->
-  <section id="dresscode">
+  <section id="pukukoodi">
     <h2>Pukukoodi</h2>
     <p class="sub">Kesäinen juhlava</p>
     <p class="lead">Juhlitaan meren rannalla lämpimässä kesäillassa. Pukeudu juhlavasti mutta mukavasti: kevyitä kankaita, kesäisiä mekkoja ja pellavaa.</p>
@@ -253,7 +254,7 @@
   </section>
 
   <!-- ============ LAHJAT ============ -->
-  <section id="gifts" class="gifts">
+  <section id="lahjat" class="gifts">
     <h2>Lahjat</h2>
     <p>Emme odota lahjoja. Paras lahja on se, että tulet juhlimaan kanssamme Kroatiaan asti.</p>
   </section>

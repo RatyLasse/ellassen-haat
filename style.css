@@ -192,7 +192,7 @@ section > .note { text-align: center; }
 .flights h4 { margin: 1rem 0 .25rem; font-weight: 500; font-size: .95rem; }
 .flights p { margin: 0; font-size: .95rem; color: var(--muted); }
 
-#guests > .btn { display: block; margin: 2rem auto 0; }
+#vieraat > .btn { display: block; margin: 2rem auto 0; }
 
 /* ---------- Form ---------- */
 #greeting { font-size: 1.8rem; margin: 0; }

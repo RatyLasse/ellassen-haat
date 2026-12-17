@@ -14,6 +14,13 @@ jobs:
           FLAGS='--quiet --chrome-flags=--headless=new --output=json --output=html'
           for i in 1 2 3; do npx -y lighthouse "$URL" $FLAGS --output-path=./mobile-$i; done
           npx -y lighthouse "$URL" $FLAGS --preset=desktop --output-path=./desktop
+      - name: Scores (shown on the run page)
+        run: |
+          for f in *.report.json; do
+            node -e "const r=require('./'+process.argv[1]),a=r.audits,c=r.categories;
+              const s=Object.values(c).map(x=>x.title+' '+Math.round(x.score*100)).join(', ');
+              console.log('::notice title='+process.argv[1]+'::'+s+' | LCP '+a['largest-contentful-paint'].displayValue+', TBT '+a['total-blocking-time'].displayValue+', CLS '+a['cumulative-layout-shift'].displayValue)" "$f"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: lighthouse

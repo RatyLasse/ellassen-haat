@@ -122,7 +122,7 @@ $('#open-form').addEventListener('click', openForm);
 document.querySelectorAll('[data-open-form]').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();
   if (!$('#open-form').hidden || !form.hidden) openForm();
-  else $('#guests').scrollIntoView({ behavior: 'smooth' });
+  else $('#vieraat').scrollIntoView({ behavior: 'smooth' });
 }));
 form.addEventListener('change', syncForm);
 // Saying yes needs at least one person ticked: say so right under the boxes, as soon as it happens.
@@ -226,4 +226,12 @@ load();
   function update() { nav.classList.toggle('scrolled', window.scrollY > 40); }
   window.addEventListener('scroll', update, { passive: true });
   update();
+})();
+
+// Old English section links (#day etc.) still land in the right place
+(function () {
+  const old = { top: 'alku', day: 'ohjelma', travel: 'matka', guests: 'vieraat', dresscode: 'pukukoodi', gifts: 'lahjat' }[location.hash.slice(1)];
+  if (!old) return;
+  history.replaceState(null, '', '#' + old);
+  document.getElementById(old).scrollIntoView();
 })();
