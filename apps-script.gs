@@ -1,4 +1,4 @@
-/** @OnlyCurrentDoc  Limits the script to this one spreadsheet. */
+/** @OnlyCurrentDoc */
 /**
  * Guest list backend for the wedding website. Runs inside Lasse & Ella's Google Sheet
  * (Extensions → Apps Script). Setup: README.md.
