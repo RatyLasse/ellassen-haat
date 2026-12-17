@@ -44,23 +44,38 @@ function newCode_() {
   return c;
 }
 
-/** Fills in a code and invite link for every row that has a name but no link yet. */
+/**
+ * Fills in a code and invite link for every row that has a name but no link yet.
+ * Writes only the link and code columns, and one run at a time, so names typed
+ * quickly one after another are never overwritten.
+ */
 function fillLinks() {
-  const sh = sheet_();
-  const n = sh.getLastRow() - 1;
-  if (n < 1) return;
-  const range = sh.getRange(2, 1, n, KEYS.length);
-  const values = range.getValues();
-  let changed = false;
-  values.forEach((r) => {
-    if (String(r[col('name') - 1]).trim() && !r[col('code') - 1]) {
-      const code = newCode_();
-      r[col('code') - 1] = code;
-      r[col('link') - 1] = SITE_URL + '#k=' + code;
-      changed = true;
+  const lock = LockService.getDocumentLock();
+  lock.waitLock(30000);
+  try {
+    const sh = sheet_();
+    const n = sh.getLastRow() - 1;
+    if (n < 1) return;
+    const names = sh.getRange(2, col('name'), n, 1).getValues();
+    const linkRange = sh.getRange(2, col('link'), n, 1);
+    const codeRange = sh.getRange(2, col('code'), n, 1);
+    const links = linkRange.getValues();
+    const codes = codeRange.getValues();
+    let changed = false;
+    names.forEach((r, i) => {
+      if (String(r[0]).trim() && !codes[i][0]) {
+        codes[i][0] = newCode_();
+        links[i][0] = SITE_URL + '#k=' + codes[i][0];
+        changed = true;
+      }
+    });
+    if (changed) {
+      codeRange.setValues(codes);
+      linkRange.setValues(links);
     }
-  });
-  if (changed) range.setValues(values);
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 // Runs automatically when a cell is edited: new names get a link right away.
