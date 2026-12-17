@@ -176,7 +176,10 @@ form.addEventListener('submit', async (e) => {
   const data = Object.fromEntries(fd);
   data.coming = fd.getAll('coming');
   if (data.attending === 'yes' && !$('#people').hidden && !data.coming.length) return status('Valitse ainakin yksi, joka tulee.', 'err');
-  if (data.attending === 'yes' && data.share !== 'none' && (!data.arrive || !data.depart || data.depart < data.arrive)) return status('Tarkista päivät: lähtöpäivä ei voi olla ennen tulopäivää.', 'err');
+  if (data.attending === 'yes' && data.share !== 'none') {
+    if (!data.arrive !== !data.depart) return status('Täytä sekä tulo- että lähtöpäivä, tai jätä molemmat tyhjiksi.', 'err');
+    if (data.arrive && data.depart < data.arrive) return status('Tarkista päivät: lähtöpäivä ei voi olla ennen tulopäivää.', 'err');
+  }
   data.k = code;
 
   const btn = form.querySelector('[type=submit]');
