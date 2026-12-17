@@ -123,16 +123,11 @@ section > .note { text-align: center; }
 .gallery::-webkit-scrollbar { display: none; }
 .gallery img { flex: 0 0 auto; height: 230px; width: auto; border-radius: 10px; scroll-snap-align: center; }
 
-/* Programme: sub-headings for the wedding day and the whole week */
-.part { text-align: center; font-size: 1.8rem; margin: 2rem 0 0; }
-.part + .sub { margin-top: .25rem; }
-
-/* Whole week: one line per day, tap to open */
+/* Programme: one line per day, tap to open */
 .days { list-style: none; padding: 0; margin: 0 0 1rem; }
 .days li { border-bottom: 1px solid var(--line); }
-.days li:last-child { border-bottom: 0; }
-.days summary, .days .day { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0; }
-.days summary { cursor: pointer; list-style: none; }
+.days > li:last-child { border-bottom: 0; }
+.days summary { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0; cursor: pointer; list-style: none; }
 .days summary::-webkit-details-marker { display: none; }
 .days summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--sea); transition: transform .2s; }
 .days details[open] summary::after { transform: rotate(45deg); }
@@ -141,12 +136,12 @@ section > .note { text-align: center; }
 .days .title { font: 500 1.35rem/1.2 var(--serif); }
 .days p { margin: 0; }
 .days details p { padding: 0 0 1.25rem 4.5rem; }
-.days .day p { margin-top: .25rem; }
+.days details p + p { margin-top: -.5rem; }
+.days strong { font-weight: 500; }
 .days .wedding { background: var(--sand); border-radius: var(--radius); padding: 0 1rem; margin: .5rem -1rem; border-bottom: 0; }
-.days .wedding .day { grid-template-columns: 3.5rem 1fr; }
-.card.more { margin-top: 1rem; }
-.card.more h3 { font-size: 1.35rem; margin-bottom: .75rem; }
-.card.more strong { font-weight: 500; }
+.days .timeline { max-width: none; margin: -.5rem 0 .5rem; }
+.days .timeline li { grid-template-columns: 3.5rem 1fr; padding: .75rem 0; border-color: rgba(0,0,0,.08); }
+.days .timeline .time { font-size: 1.35rem; }
 
 /* ---------- Who's there chart ---------- */
 .demo-note { text-align: center; font-size: .85rem; color: var(--olive); background: var(--sand); border-radius: 999px; padding: .35rem 1rem; margin: 0 auto 1rem; width: fit-content; }
