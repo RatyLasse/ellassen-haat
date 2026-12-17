@@ -150,6 +150,7 @@ section > .note { text-align: center; }
 .link:active { background: rgba(46, 94, 126, .12); }
 .search .link + .link { margin-left: .6rem; }
 .gallery { display: flex; gap: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: -.5rem -.5rem 1.25rem; scrollbar-width: none; }
+.palmezzo .gallery { margin-top: .5rem; }
 .gallery::-webkit-scrollbar { display: none; }
 .gallery img { flex: 0 0 auto; height: 230px; width: auto; border-radius: 10px; scroll-snap-align: center; }
 
@@ -287,7 +288,7 @@ section > .note { text-align: center; }
   .card.palmezzo { grid-column: auto; }
   .map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); min-height: 18rem; }
   .map iframe { display: block; width: 100%; height: 100%; border: 0; }
-  .card.palmezzo .gallery { margin: 0 0 1.5rem; }
+  .card.palmezzo .gallery { margin: .75rem 0 1.5rem; }
   .card .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 9.5rem 9.5rem; overflow: visible; }
   .card .gallery img { width: 100%; height: 100%; object-fit: cover; }
   .card .gallery img:first-child { grid-row: span 2; }
