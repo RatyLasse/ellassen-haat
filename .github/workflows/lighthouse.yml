@@ -1,0 +1,19 @@
+# Manual quality check of the live site (performance, accessibility, best practices, SEO).
+# Run: gh workflow run lighthouse.yml   → reports are saved as the run's "lighthouse" artifact.
+name: Lighthouse
+on: workflow_dispatch
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    env:
+      URL: https://ratylasse.github.io/ellassen-haat/
+    steps:
+      - name: Run Lighthouse (mobile and desktop)
+        run: |
+          FLAGS='--quiet --chrome-flags=--headless=new --output=json --output=html'
+          npx -y lighthouse "$URL" $FLAGS --output-path=./mobile
+          npx -y lighthouse "$URL" $FLAGS --preset=desktop --output-path=./desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: "*.report.*"

@@ -1,0 +1,55 @@
+# Ella & Lasse's wedding website
+
+Live site: https://ratylasse.github.io/ellassen-haat/
+
+Ella and Lasse (non-technical) change this site by chatting. Talk to them in plain, friendly language: no jargon, no code in replies unless asked. Reply in the language they write in.
+
+**The site is in Finnish** (all guests are Finnish-speaking). Write natural, warm, everyday Finnish, the way a Finnish couple would write to friends. Check grammar and cases carefully, and avoid stiff, translated-sounding phrasing. Use Finnish formats: 11.6.2027, klo 16.00, lowercase weekdays and months.
+
+## How every change works
+
+1. Make the change.
+2. Check it at phone width (about 390px wide) if it's visual.
+3. Commit straight to `main` and push. No branches, no pull requests.
+4. Wait for the deploy to finish (`gh run watch` or `gh run list --limit 1`, about 1 minute).
+5. Reply with one short line saying what changed, plus the live link. Tell them to refresh the page.
+
+If something is unclear, ask one short question instead of guessing.
+
+## Files
+
+- `index.html`: all the text and sections. Most requests only touch this.
+- `style.css`: look and feel (colours are at the top).
+- `app.js`: countdown, "Kuka milloin" chart and RSVP form. `API_URL` at the top connects the guest list.
+- `apps-script.gs`: the guest-list backend. It runs inside Ella & Lasse's Google Sheet, not on GitHub. If you change it, tell them to paste it into the sheet again (README, step 3) and to choose **Deploy → Manage deployments → Edit → New version**.
+- `images/`: photos (create the folder when needed). Resize to max 2000px wide, under 400 KB.
+- `og.png`: the preview image shown when the link is shared in chats.
+- `.github/workflows/deploy.yml`: publishes on every push. It also makes sure phones load the latest CSS/JS.
+
+Always write the couple as **Ella & Lasse** (Ella first).
+
+## Design principles
+
+- Less is more. Every word and section must earn its place, and guests should find what they need in seconds.
+- Mobile first: most guests open the link on their phone from a chat.
+- Mediterranean, calm and elegant: warm white, sand, olive, Adriatic blue. Serif headings (Cormorant Garamond), clean sans body (Jost).
+- **Never invent facts** such as times, prices, venues, phone numbers or dress code. If something is unknown, leave it out or say "coming soon".
+- Photos: only good, personal or truly beautiful ones. No bland stock photos.
+
+## Facts (confirmed)
+
+- Friday 11 June 2027, Trogir, Croatia.
+- Home base: Palmezzo (Palmezzo Beachfront Suites), Kralja Tomislava 92, 21220 Trogir. Both apartments, Wed 9 – Sun 13 June, sleeps 12. Map: https://maps.app.goo.gl/2ZYWRvJTsxpz3Hwu8
+- Programme (preliminary): 16:00 ceremony at Palmezzo, 18:00 dinner at a restaurant (TBC), 23:00–03:00 afterparty at Palmezzo.
+- About 40 guests. Nearest airport: Split (SPU).
+- No gifts wished: guests travelling to Croatia is the gift.
+- Dress code (Pukukoodi section): my draft "Kesäinen juhlava". Ella will develop it further (colours, inspiration photos, sketches). The section in index.html is a template with comments showing where to add things. Keep its colours in the site palette.
+- Flights: Finnair flies HEL–SPU direct Apr–Oct 2027. Norwegian has flown it in summers (2027 not confirmed yet). Air Serbia HEL–BEG resumes Apr 2027 (Mon/Thu/Sun), but a BEG–SPU connection is unconfirmed, so it's not on the site. The site links to a live Google Flights search (no flight API: free ones no longer exist and keys can't live on a public static site).
+
+## Still open (ask before adding)
+
+Dinner restaurant, exact times, who stays at Palmezzo, prices, airport transfers, final dress code, RSVP deadline, contact details.
+
+## Guest data
+
+Guest answers live in a Google Sheet owned by Ella & Lasse, never in this repo. The sheet is their admin view. One row = one invitation. Typing a name creates a personal invite link (#k=code); guests RSVP and edit only through their link, and only link holders see the guest list. Ella & Lasse can edit or delete rows directly. The repo is public (GitHub Pages needs that on the free plan), so never commit private guest info.

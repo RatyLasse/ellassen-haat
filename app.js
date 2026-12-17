@@ -1,0 +1,189 @@
+// Guest-list backend: the Google Apps Script web app URL (see README).
+// While empty, the site shows example data so the design can be reviewed.
+const API_URL = '';
+
+const WEDDING = '2027-06-11';
+const BASE_FROM = '2027-06-09'; // Palmezzo stay, always shown in the chart
+const BASE_TO = '2027-06-13';
+const KEY = 'ellassen-haat.k'; // personal invite code, remembered on this device
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// ---------- Dates (all in UTC to avoid timezone surprises) ----------
+const DAY = 86400000;
+const toDate = (s) => new Date(s + 'T00:00:00Z');
+const addDays = (d, n) => new Date(d.getTime() + n * DAY);
+const WEEKDAY = ['su', 'ma', 'ti', 'ke', 'to', 'pe', 'la'];
+const MONTH = ['tammikuu', 'helmikuu', 'maaliskuu', 'huhtikuu', 'toukokuu', 'kesäkuu', 'heinäkuu', 'elokuu', 'syyskuu', 'lokakuu', 'marraskuu', 'joulukuu'];
+const pretty = (s) => { const d = toDate(s); return `${WEEKDAY[d.getUTCDay()]} ${d.getUTCDate()}.${d.getUTCMonth() + 1}.`; };
+
+// ---------- Countdown ----------
+(function countdown() {
+  const now = new Date();
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((toDate(WEDDING) - today) / DAY);
+  const el = $('#countdown');
+  if (days > 1) el.textContent = `${days} päivää jäljellä`;
+  else if (days === 1) el.textContent = 'Huomenna!';
+  else if (days === 0) el.textContent = 'Tänään!';
+})();
+
+// ---------- Invite code from the link (#k=…), remembered on this device ----------
+const code = (() => {
+  const m = location.hash.match(/k=([\w-]+)/);
+  if (m) {
+    localStorage.setItem(KEY, m[1]);
+    history.replaceState(null, '', location.pathname);
+  }
+  return localStorage.getItem(KEY);
+})();
+
+// ---------- Chart ----------
+const EXAMPLE = [
+  { name: 'Ella & Lasse', people: 2, arrive: '2027-06-06', depart: '2027-06-16', flightIn: '', flightOut: '' },
+  { name: 'Anna & Mikko', people: 2, arrive: '2027-06-08', depart: '2027-06-14', flightIn: 'AY1771', flightOut: 'AY1772' },
+  { name: 'Sanna & Pekka', people: 2, arrive: '2027-06-09', depart: '2027-06-13', flightIn: 'D84380', flightOut: '' },
+  { name: 'Virtaset', people: 4, arrive: '2027-06-10', depart: '2027-06-20', flightIn: '', flightOut: '' },
+  { name: 'Jussi', people: 1, arrive: '2027-06-11', depart: '2027-06-12', flightIn: '', flightOut: '' },
+];
+
+function renderChart(guests) {
+  const chart = $('#chart');
+  const list = guests.filter((g) => g.arrive && g.depart && g.depart >= g.arrive)
+    .sort((a, b) => a.arrive.localeCompare(b.arrive) || a.depart.localeCompare(b.depart));
+
+  if (!list.length) {
+    chart.style.removeProperty('--days');
+    chart.innerHTML = '<p class="note">Ei vielä ketään. Ole ensimmäinen!</p>';
+    $('#flights').hidden = true;
+    return;
+  }
+
+  let from = toDate(BASE_FROM), to = toDate(BASE_TO);
+  for (const g of list) {
+    if (toDate(g.arrive) < from) from = toDate(g.arrive);
+    if (toDate(g.depart) > to) to = toDate(g.depart);
+  }
+  from = addDays(from, -1); to = addDays(to, 1);
+  const days = Math.round((to - from) / DAY) + 1;
+  const idx = (s) => Math.round((toDate(s) - from) / DAY);
+  chart.style.setProperty('--days', days);
+
+  let html = `<div class="wed" style="grid-column:${idx(WEDDING) + 2};grid-row:1/${list.length + 3}"></div>`;
+  html += `<div class="month" style="grid-row:1">${MONTH[from.getUTCMonth()]} ${from.getUTCFullYear()}</div>`;
+  const counts = new Array(days).fill(0);
+  for (const g of list) for (let i = idx(g.arrive); i <= idx(g.depart); i++) counts[i] += Number(g.people) || 1;
+  for (let i = 0; i < days; i++) {
+    const d = addDays(from, i);
+    html += `<div class="hd" style="grid-column:${i + 2};grid-row:1">${WEEKDAY[d.getUTCDay()]}<b>${d.getUTCDate()}</b></div>`;
+    html += `<div class="count${counts[i] ? '' : ' zero'}" style="grid-column:${i + 2};grid-row:2" title="${counts[i]} henkeä">${counts[i]}</div>`;
+  }
+  html += `<div class="label note" style="grid-row:2;font-size:.75rem">paikalla</div>`;
+  list.forEach((g, n) => {
+    const row = n + 3;
+    const ppl = Number(g.people) > 2 ? ` <small>×${Number(g.people)}</small>` : '';
+    html += `<div class="label" style="grid-row:${row}" title="${esc(g.name)}">${esc(g.name)}${ppl}</div>`;
+    html += `<div class="bar${n % 2 ? ' alt' : ''}" style="grid-row:${row};grid-column:${idx(g.arrive) + 2}/${idx(g.depart) + 3}" title="${esc(g.name)}: ${pretty(g.arrive)} – ${pretty(g.depart)}"></div>`;
+  });
+  chart.innerHTML = html;
+  renderFlights(list);
+}
+
+function renderFlights(list) {
+  const byDate = {};
+  for (const g of list) {
+    if (g.flightIn) (byDate[g.arrive] ||= []).push(`↘ ${esc(g.name)}: ${esc(g.flightIn)}`);
+    if (g.flightOut) (byDate[g.depart] ||= []).push(`↗ ${esc(g.name)}: ${esc(g.flightOut)}`);
+  }
+  const dates = Object.keys(byDate).sort();
+  $('#flights').hidden = !dates.length;
+  $('#flight-list').innerHTML = dates.map((d) => `<h4>${pretty(d)}</h4>` + byDate[d].map((t) => `<p>${t}</p>`).join('')).join('')
+    + '<p class="note" style="margin-top:1rem">↘ saapuu · ↗ lähtee. Sama lento? Jakakaa taksi!</p>';
+}
+
+// ---------- RSVP form ----------
+const form = $('#rsvp');
+const status = (msg, cls = '') => { const el = $('#form-status'); el.className = 'status ' + cls; el.innerHTML = msg; };
+const FIELDS = ['people', 'avec', 'arrive', 'depart', 'flightIn', 'flightOut', 'message'];
+const syncForm = () => {
+  form.classList.toggle('no', form.attending.value === 'no');
+  form.classList.toggle('noshare', form.share.value === 'none');
+};
+
+function openForm() {
+  form.hidden = false;
+  $('#open-form').hidden = true;
+  form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('#open-form').addEventListener('click', openForm);
+document.querySelectorAll('[data-open-form]').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  if (!$('#open-form').hidden || !form.hidden) openForm();
+  else $('#guests').scrollIntoView({ behavior: 'smooth' });
+}));
+form.addEventListener('change', syncForm);
+
+function fillForm(me) {
+  $('#greeting').textContent = `Hei ${me.name}!`;
+  for (const k of FIELDS) if (me[k]) form[k].value = me[k];
+  if (me.share) form.share.value = me.share;
+  if (me.attending) {
+    form.attending.value = me.attending;
+    form.querySelector('[type=submit]').textContent = 'Päivitä';
+    for (const el of [$('#open-form'), ...document.querySelectorAll('[data-open-form]')]) el.textContent = 'Muokkaa ilmoittautumista';
+  }
+  syncForm();
+}
+
+// Without an invite link there's nothing to fill in: show a short note instead.
+function noInvite(msg) {
+  $('#open-form').hidden = true;
+  $('#chart').innerHTML = `<p class="note invite-note">${msg}</p>`;
+}
+
+async function load() {
+  if (!API_URL) {
+    $('#demo-note').hidden = false;
+    fillForm({ name: 'Anna & Mikko' });
+    return renderChart(EXAMPLE);
+  }
+  if (!code) return noInvite('Ilmoittautuminen ja vieraslista avautuvat henkilökohtaisesta kutsulinkistä, jonka saat meiltä.');
+  try {
+    const res = await fetch(`${API_URL}?k=${encodeURIComponent(code)}`);
+    const data = await res.json();
+    if (!data.ok) {
+      localStorage.removeItem(KEY);
+      return noInvite('Kutsulinkki ei toimi. Laita viestiä Ellalle tai Lasselle, niin korjataan.');
+    }
+    fillForm(data.me);
+    renderChart(data.guests || []);
+  } catch {
+    $('#chart').innerHTML = '<p class="note">Vieraslistaa ei saatu ladattua. Kokeile hetken päästä uudelleen.</p>';
+  }
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!API_URL) return status('Tämä on esimerkki. Ilmoittautuminen aukeaa pian!', 'err');
+  const data = Object.fromEntries(new FormData(form));
+  if (data.attending === 'yes' && data.share !== 'none' && (!data.arrive || !data.depart || data.depart < data.arrive)) return status('Tarkista päivät: lähtöpäivä ei voi olla ennen tulopäivää.', 'err');
+  data.k = code;
+
+  const btn = form.querySelector('[type=submit]');
+  btn.disabled = true; status('Tallennetaan…');
+  try {
+    // text/plain body avoids a CORS preflight, which Apps Script can't answer
+    const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(data) });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error);
+    status('Tallennettu, kiitos! ♡ Voit muuttaa tietoja milloin vain samasta kutsulinkistä.', 'ok');
+    load();
+  } catch {
+    status('Jokin meni vikaan. Yritä uudelleen tai laita meille viestiä.', 'err');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+load();

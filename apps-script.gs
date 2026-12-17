@@ -1,0 +1,154 @@
+/**
+ * Guest list backend for the wedding website. Runs inside Lasse & Ella's Google Sheet
+ * (Extensions → Apps Script). Setup: README.md.
+ *
+ * The "Vieraat" sheet is the admin view. One row = one invitation (a person, couple or family).
+ *  - Type a name in the "Nimi" column → a personal invite link appears in "Kutsulinkki".
+ *  - Send that link to the guest. With it they can RSVP and edit their answers anytime.
+ *  - Their answers fill the same row. You can fix anything by editing the cells.
+ *
+ * Only people with a valid invite link can see the guest list or save answers.
+ * "Näkyvyys" is each guest's own choice for their dates and flights:
+ *   kaikille = shown to all invited guests, vain meille = only you two see them, ei = not given.
+ * "Viesti" is always private.
+ */
+const SITE_URL = 'https://ratylasse.github.io/ellassen-haat/';
+const SHEET = 'Vieraat';
+const COLS = {
+  name: 'Nimi', link: 'Kutsulinkki', attending: 'Tulossa', people: 'Henkilöitä', avec: 'Avec', share: 'Näkyvyys',
+  arrive: 'Tulopäivä', depart: 'Lähtöpäivä', flightIn: 'Lento tänne', flightOut: 'Lento kotiin',
+  message: 'Viesti', updated: 'Päivitetty', code: 'Koodi',
+};
+const KEYS = Object.keys(COLS);
+const col = (k) => KEYS.indexOf(k) + 1;
+
+function sheet_() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET, 0);
+    sh.appendRow(KEYS.map((k) => COLS[k]));
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, KEYS.length).setFontWeight('bold');
+    sh.getRange(2, col('arrive'), sh.getMaxRows() - 1, 2).setNumberFormat('d.M.yyyy');
+    sh.setColumnWidth(col('name'), 180);
+    sh.setColumnWidth(col('link'), 320);
+  }
+  return sh;
+}
+
+function newCode_() {
+  const abc = 'abcdefghjkmnpqrstuvwxyz23456789';
+  let c = '';
+  for (let i = 0; i < 10; i++) c += abc[Math.floor(Math.random() * abc.length)];
+  return c;
+}
+
+/** Fills in a code and invite link for every row that has a name but no link yet. */
+function fillLinks() {
+  const sh = sheet_();
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return;
+  const range = sh.getRange(2, 1, n, KEYS.length);
+  const values = range.getValues();
+  let changed = false;
+  values.forEach((r) => {
+    if (String(r[col('name') - 1]).trim() && !r[col('code') - 1]) {
+      const code = newCode_();
+      r[col('code') - 1] = code;
+      r[col('link') - 1] = SITE_URL + '#k=' + code;
+      changed = true;
+    }
+  });
+  if (changed) range.setValues(values);
+}
+
+// Runs automatically when a cell is edited: new names get a link right away.
+function onEdit(e) {
+  if (e && e.range.getSheet().getName() === SHEET && e.range.getRow() > 1) fillLinks();
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Häät').addItem('Luo puuttuvat kutsulinkit', 'fillLinks').addToUi();
+  sheet_();
+}
+
+function rows_() {
+  const sh = sheet_();
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  const tz = SpreadsheetApp.getActive().getSpreadsheetTimeZone();
+  return sh.getRange(2, 1, n, KEYS.length).getValues().map((r, i) => {
+    const o = { _row: i + 2 };
+    KEYS.forEach((k, j) => {
+      const v = r[j];
+      o[k] = v instanceof Date ? Utilities.formatDate(v, tz, 'yyyy-MM-dd') : String(v == null ? '' : v).trim();
+    });
+    return o;
+  });
+}
+
+const json_ = (o) => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+const isYes_ = (v) => !/^(ei|no|n)$/i.test(v || '');
+
+function publicList_(rows) {
+  return rows
+    .filter((r) => r.name && r.attending && isYes_(r.attending) && /^kaikille$/i.test(r.share) && r.arrive && r.depart)
+    .map((r) => ({
+      name: r.avec ? r.name + ' & ' + r.avec : r.name,
+      people: Number(r.people) || 1,
+      arrive: r.arrive, depart: r.depart, flightIn: r.flightIn, flightOut: r.flightOut,
+    }));
+}
+
+function mine_(r) {
+  return {
+    name: r.name, attending: r.attending ? (isYes_(r.attending) ? 'yes' : 'no') : '',
+    share: /^kaikille$/i.test(r.share) ? 'all' : /^ei$/i.test(r.share) ? 'none' : r.share ? 'us' : '',
+    people: r.people, avec: r.avec, arrive: r.arrive, depart: r.depart,
+    flightIn: r.flightIn, flightOut: r.flightOut, message: r.message,
+  };
+}
+
+function doGet(e) {
+  const k = e && e.parameter && e.parameter.k;
+  const rows = rows_();
+  const me = k ? rows.find((r) => r.code && r.code === k) : null;
+  if (!me) return json_({ ok: false, error: 'invalid' });
+  return json_({ ok: true, me: mine_(me), guests: publicList_(rows) });
+}
+
+function doPost(e) {
+  let d;
+  try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad request' }); }
+  const clean = (v, n) => String(v || '').replace(/^[=+\-@]+/, '').trim().slice(0, n); // no formulas
+  const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const me = d.k ? rows_().find((r) => r.code && r.code === d.k) : null;
+    if (!me) return json_({ ok: false, error: 'invalid' });
+    const yes = d.attending !== 'no';
+    const share = d.share === 'all' ? 'all' : d.share === 'none' ? 'none' : 'us';
+    const trip = yes && share !== 'none';
+    const set = {
+      attending: yes ? 'kyllä' : 'ei',
+      people: yes ? Math.min(Math.max(parseInt(d.people, 10) || 1, 1), 12) : '',
+      avec: yes ? clean(d.avec, 60) : '',
+      share: yes ? { all: 'kaikille', us: 'vain meille', none: 'ei' }[share] : '',
+      arrive: trip && isDate(d.arrive) ? d.arrive : '',
+      depart: trip && isDate(d.depart) ? d.depart : '',
+      flightIn: trip ? clean(d.flightIn, 40) : '',
+      flightOut: trip ? clean(d.flightOut, 40) : '',
+      message: clean(d.message, 1000),
+      updated: new Date(),
+    };
+    const sh = sheet_();
+    const first = col('attending');
+    const vals = KEYS.slice(first - 1, col('updated')).map((k) => set[k]);
+    sh.getRange(me._row, first, 1, vals.length).setValues([vals]);
+    return json_({ ok: true });
+  } finally {
+    lock.releaseLock();
+  }
+}

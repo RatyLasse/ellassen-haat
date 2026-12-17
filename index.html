@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ella &amp; Lasse · 11.6.2027 · Trogir</title>
+  <meta name="description" content="Häät ja yhteistä lomaa Adrianmeren rannalla Trogirissa, Kroatiassa.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FBF8F3">
+  <meta property="og:title" content="Ella & Lasse · 11.6.2027">
+  <meta property="og:description" content="Häät ja yhteistä lomaa Adrianmeren rannalla Trogirissa, Kroatiassa.">
+  <meta property="og:image" content="https://ratylasse.github.io/ellassen-haat/og.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without blocking the first paint -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css?v=dev">
+  <script>
+    // Phones may keep an old copy of this page for a few minutes. If a newer version is live, load it right away.
+    (function () {
+      var mine = '?v=dev'.slice(3), seen = location.search;
+      if (seen) history.replaceState(null, '', location.pathname + location.hash);
+      if (mine === 'dev') return;
+      fetch('version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
+        v = v.trim();
+        if (v && v !== mine && seen.indexOf(v) < 0) location.replace(location.pathname + '?v=' + v + location.hash);
+      }).catch(function () {});
+    })();
+  </script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Osiot">
+  <a class="mark" href="#top">E&nbsp;&amp;&nbsp;L</a>
+  <div class="links">
+    <a href="#day">Ohjelma</a>
+    <a href="#travel">Matka</a>
+    <a href="#guests">Kuka milloin</a>
+    <a href="#explore">Vinkit</a>
+  </div>
+</nav>
+
+<!-- ============ ALKU ============ -->
+<header class="hero" id="top">
+  <img class="hero-photo" src="images/aerial.jpg" width="432" height="768" alt="Palmezzo ylhäältä kuvattuna, aivan turkoosin meren rannassa" fetchpriority="high">
+  <div class="hero-text">
+    <p class="eyebrow">Menemme naimisiin</p>
+    <h1>Ella <span class="amp">&amp;</span> Lasse</h1>
+    <p class="when">Perjantaina 11.6.2027<br>Trogir, Kroatia</p>
+    <p class="countdown" id="countdown"></p>
+    <div class="cta">
+      <a class="btn" href="#guests" data-open-form>Ilmoittaudu</a>
+      <a class="btn ghost" href="ellan-ja-lassen-haat-11-6-2027.ics">Tallenna kalenteriin</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <p class="intro">Tule viettämään kanssamme muutama aurinkoinen päivä Adrianmeren rannalla. Yhteistä lomaa perheen ja ystävien kanssa, ja keskellä sitä hääjuhlamme.</p>
+
+  <!-- ============ OHJELMA ============ -->
+  <section id="day">
+    <h2>Hääpäivä</h2>
+    <p class="sub">Perjantai 11.6.2027</p>
+    <ol class="timeline">
+      <li><span class="time">16.00</span><span><strong>Vihkiminen</strong><br>Palmezzo</span></li>
+      <li><span class="time">18.00</span><span><strong>Illallinen</strong><br>Ravintola varmistuu myöhemmin</span></li>
+      <li><span class="time">23.00</span><span><strong>Jatkot</strong><br>Palmezzo, pikkutunneille asti</span></li>
+    </ol>
+    <p class="note">Aikataulu voi vielä tarkentua.</p>
+  </section>
+
+  <!-- ============ PUKUKOODI ============
+       Ella's draft, to be developed further. Easy things to change:
+       - the style name and the description below
+       - the colour swatches: add, remove or recolour <li> items (style="--c:#hex")
+       - the tips list
+       - inspiration photos: put images in images/dresscode/ and add them to the
+         commented-out gallery at the end of this section -->
+  <section id="dresscode">
+    <h2>Pukukoodi</h2>
+    <p class="sub">Kesäinen juhlava</p>
+    <p class="lead">Juhlitaan meren rannalla lämpimässä kesäillassa. Pukeudu juhlavasti mutta mukavasti: kevyitä kankaita, kesäisiä mekkoja ja pellavaa.</p>
+
+    <p class="swatch-title">Värit, joista pidämme</p>
+    <ul class="swatches">
+      <li style="--c:#E9C9A0">Hiekka</li>
+      <li style="--c:#CBD0B8">Salvia</li>
+      <li style="--c:#6B7250">Oliivi</li>
+      <li style="--c:#B9CFD8">Taivas</li>
+      <li style="--c:#2E5E7E">Adrianmeri</li>
+    </ul>
+
+    <ul class="tips">
+      <li>Mukavat kengät: juhlimme kivetyksellä ja nurmikolla, joten korkeat piikkikorot eivät ole paras valinta.</li>
+      <li>Ohut neule tai huivi iltaa varten. Meren rannalla voi tuulla.</li>
+      <li>Valkoinen jätetään morsiamelle.</li>
+    </ul>
+    <!-- Inspiration gallery (uncomment and add photos):
+    <div class="gallery"><img src="images/dresscode/1.jpg" alt=""></div> -->
+    <p class="note">Tarkennamme pukukoodia vielä.</p>
+  </section>
+
+  <!-- ============ MATKA JA MAJOITUS ============ -->
+  <section id="travel">
+    <h2>Matka ja majoitus</h2>
+
+    <div class="cards">
+      <article class="card">
+        <h3>Lennä Splitiin (SPU)</h3>
+        <p>Lentokentältä Trogiriin on taksilla noin 15 minuuttia.</p>
+        <p>Finnair lentää Helsingistä suoraan Splitiin huhti–lokakuussa 2027. Myös Norwegian on lentänyt reittiä kesäisin.</p>
+        <a class="link" href="https://www.google.com/travel/flights?q=Flights%20to%20SPU%20from%20HEL%20on%202027-06-09%20through%202027-06-13&amp;hl=fi&amp;curr=EUR" target="_blank" rel="noopener">Katso lennot ja hinnat&nbsp;↗</a>
+      </article>
+
+      <article class="card">
+        <div class="gallery" aria-label="Kuvia Palmezzosta, pyyhkäise nähdäksesi lisää">
+          <img src="images/pool.webp" width="720" height="450" alt="Palmezzon allaspiha palmuineen" loading="lazy">
+          <img src="images/terrace.webp" width="720" height="480" alt="Terassi, josta avautuu näkymä merelle" loading="lazy">
+          <img src="images/loungers.webp" width="720" height="480" alt="Aurinkotuoleja altaan vieressä meren äärellä" loading="lazy">
+        </div>
+        <h3>Palmezzo, tukikohtamme</h3>
+        <p>Ke 9.6. – su 13.6. Täällä vietämme aikaa yhdessä koko reissun ajan, ihan meren rannassa.</p>
+        <p>Paikkaan mahtuu 12 henkeä, joten useimmat majoittuvat lähistölle. Trogirista löytyy paljon huoneistoja lyhyen kävely- tai ajomatkan päästä. Kesäkuussa paikat täyttyvät nopeasti, joten varaa ajoissa.</p>
+        <a class="link" href="https://maps.app.goo.gl/2ZYWRvJTsxpz3Hwu8" target="_blank" rel="noopener">Kralja Tomislava 92, Trogir&nbsp;↗</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ KUKA MILLOIN ============ -->
+  <section id="guests">
+    <h2>Kuka milloin</h2>
+    <p class="sub">Katso, milloin muut ovat paikalla, ja suunnittele oma reissusi sen mukaan.</p>
+
+    <div id="demo-note" class="demo-note" hidden>Tämä on esimerkki. Oikea vieraslista ilmestyy tähän pian.</div>
+    <div class="chart-wrap"><div id="chart" class="chart" aria-live="polite"><p class="note">Ladataan…</p></div></div>
+
+    <details id="flights" class="flights" hidden>
+      <summary>Lennot</summary>
+      <div id="flight-list"></div>
+    </details>
+
+    <button class="btn" id="open-form" type="button">Ilmoittaudu</button>
+
+    <form id="rsvp" class="form" hidden novalidate>
+      <h3 id="greeting">Hei!</h3>
+
+      <fieldset class="choice">
+        <legend>Pääsetkö mukaan?</legend>
+        <label><input type="radio" name="attending" value="yes" checked> Kyllä!</label>
+        <label><input type="radio" name="attending" value="no"> Valitettavasti en</label>
+      </fieldset>
+
+      <div class="if-yes">
+        <div class="row">
+          <label>Henkilömäärä
+            <input name="people" type="number" min="1" max="12" value="1" inputmode="numeric">
+          </label>
+          <label>Avec <span class="opt">nimi, jos tuot</span>
+            <input name="avec" maxlength="60" placeholder="esim. Pekka">
+          </label>
+        </div>
+
+        <fieldset class="choice stack">
+          <legend>Kenelle näytetään matkasi päivät ja lennot?</legend>
+          <label><input type="radio" name="share" value="all"> Kaikille vieraille</label>
+          <label><input type="radio" name="share" value="us" checked> Vain Ellalle ja Lasselle</label>
+          <label><input type="radio" name="share" value="none"> En kerro vielä</label>
+        </fieldset>
+
+        <div class="trip">
+          <div class="row">
+            <label>Tulopäivä
+              <input name="arrive" type="date" value="2027-06-09" min="2027-05-01" max="2027-08-31">
+            </label>
+            <label>Lähtöpäivä
+              <input name="depart" type="date" value="2027-06-13" min="2027-05-01" max="2027-08-31">
+            </label>
+          </div>
+          <div class="row">
+            <label>Lento tänne <span class="opt">vapaaehtoinen</span>
+              <input name="flightIn" maxlength="40" placeholder="esim. AY1771">
+            </label>
+            <label>Lento kotiin <span class="opt">vapaaehtoinen</span>
+              <input name="flightOut" maxlength="40" placeholder="esim. AY1772">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <label>Haluatko kertoa meille jotain? <span class="opt">vain me näemme tämän</span>
+        <textarea name="message" rows="3" maxlength="1000" placeholder="Erityisruokavaliot, kysymykset, terveiset…"></textarea>
+      </label>
+
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button class="btn" type="submit">Tallenna</button>
+      <p id="form-status" class="status" role="status"></p>
+    </form>
+  </section>
+
+  <!-- ============ VINKIT ============ -->
+  <section id="explore">
+    <h2>Lomavinkkejä</h2>
+    <ul class="explore">
+      <li><strong>Trogirin vanhakaupunki</strong> Pienellä saarella sijaitseva Unescon maailmanperintökohde, täynnä kapeita kivikujia ja kahviloita.</li>
+      <li><strong>Split</strong> Diocletianuksen palatsi ja rantabulevardi noin puolen tunnin päässä.</li>
+      <li><strong>Saaret</strong> Trogirista lähtee veneretkiä Siniseen laguuniin sekä Šoltalle ja Bračille.</li>
+      <li><strong>Krkan vesiputoukset</strong> Kansallispuisto, jossa pitkospuut vievät aivan putousten äärelle. Ajomatkaa noin tunti.</li>
+    </ul>
+  </section>
+
+  <!-- ============ LAHJAT ============ -->
+  <section id="gifts" class="gifts">
+    <h2>Lahjat</h2>
+    <p>Lahjoja ei tarvita. Se, että lähdette juhlimaan kanssamme Kroatiaan asti, on meille kaikkein tärkeintä. Enempää emme voisi toivoa.</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Päivitämme illallispaikan tänne heti, kun se varmistuu.</p>
+  <p>Kysyttävää? Laita viestiä Ellalle tai Lasselle.</p>
+  <p class="sign">E &amp; L</p>
+</footer>
+
+<script src="app.js?v=dev"></script>
+</body>
+</html>

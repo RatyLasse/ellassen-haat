@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ella and Lasse//Wedding//EN
+BEGIN:VEVENT
+UID:ella-lasse-wedding-20270611@ellassen-haat
+DTSTAMP:20261217T000000Z
+DTSTART:20270611T140000Z
+DTEND:20270611T220000Z
+SUMMARY:Ellan ja Lassen häät
+LOCATION:Palmezzo\, Kralja Tomislava 92\, Trogir\, Kroatia
+DESCRIPTION:https://ratylasse.github.io/ellassen-haat/
+URL:https://ratylasse.github.io/ellassen-haat/
+END:VEVENT
+END:VCALENDAR
