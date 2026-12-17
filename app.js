@@ -123,6 +123,10 @@ document.querySelectorAll('[data-open-form]').forEach((a) => a.addEventListener(
   else $('#guests').scrollIntoView({ behavior: 'smooth' });
 }));
 form.addEventListener('change', syncForm);
+// Saying yes means at least one person is coming: the last ticked box can't be unticked.
+form.addEventListener('change', (e) => {
+  if (e.target.name === 'coming' && !form.querySelector('[name=coming]:checked')) e.target.checked = true;
+});
 
 function fillForm(me) {
   $('#greeting').textContent = `Hei ${me.name}!`;
