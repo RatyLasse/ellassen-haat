@@ -55,23 +55,39 @@ p { margin: 0 0 .75rem; }
    Wide screens: text on the left, photo on the right in its natural shape. */
 .hero {
   position: relative; isolation: isolate;
-  min-height: max(calc(100svh - 3rem), 44rem);
+  min-height: calc(100svh - 3rem);
   display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
   text-align: center; color: #fff;
-  padding: 2rem 1.5rem 1.75rem;
+  background: rgb(2, 48, 48);
+  padding: calc(100vw * 1.579 * .7) 1.5rem 2.25rem;
 }
-/* Phone: the photo fills the screen with the house and yard in the upper part;
-   all text sits low, over the sea, on a long, eased fade so there is no visible edge. */
-.hero-photo { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% + 4rem); object-fit: cover; object-position: center 100%; z-index: -2; }
-.hero::after { content: ""; position: absolute; inset: 0 0 -4rem; z-index: -1;
-  background:
-    linear-gradient(to bottom, rgba(251, 248, 243, 0) calc(100% - 4.5rem), rgba(251, 248, 243, .1) calc(100% - 3.6rem),
-      rgba(251, 248, 243, .35) calc(100% - 2.6rem), rgba(251, 248, 243, .68) calc(100% - 1.5rem), rgba(251, 248, 243, .9) calc(100% - .6rem), var(--bg) 100%),
-    linear-gradient(to bottom,
-    rgba(6, 30, 30, 0) 44%, rgba(6, 30, 30, .07) 48%, rgba(6, 30, 30, .22) 52%, rgba(6, 30, 30, .42) 56%,
-    rgba(6, 30, 30, .6) 60%, rgba(6, 30, 30, .72) 64%, rgba(6, 30, 30, .79) 69%, rgba(6, 30, 30, .82) 100%); }
+/* Phone: the photo is shown at its natural size (never zoomed), house and yard on top.
+   Its sea fades into the same sea colour, the text sits on that, and the sea then
+   melts into the page colour below with an eased fade. */
+.hero-photo { position: absolute; top: 0; left: 0; width: 100%; height: auto; z-index: -2;
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, rgba(0,0,0,.5) 89%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 78%, rgba(0,0,0,.5) 89%, transparent 100%); }
+.hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(100vw * 1.579); z-index: -1;
+  background: linear-gradient(to bottom, rgba(2, 48, 48, 0) 56%, rgba(2, 48, 48, .12) 60%, rgba(2, 48, 48, .35) 64%,
+    rgba(2, 48, 48, .58) 68%, rgba(2, 48, 48, .72) 73%, rgba(2, 48, 48, .78) 80%, rgba(2, 48, 48, .9) 92%, rgb(2, 48, 48) 100%); }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 9rem; z-index: -1;
+  background: linear-gradient(to bottom,
+    rgb(2, 48, 48) 0.0%,
+    rgb(7, 51, 51) 8.3%,
+    rgb(23, 61, 60) 16.7%,
+    rgb(43, 76, 75) 25.0%,
+    rgb(66, 95, 93) 33.3%,
+    rgb(94, 117, 115) 41.7%,
+    rgb(123, 142, 139) 50.0%,
+    rgb(153, 167, 164) 58.3%,
+    rgb(183, 192, 188) 66.7%,
+    rgb(210, 214, 209) 75.0%,
+    rgb(231, 232, 227) 83.3%,
+    rgb(246, 244, 239) 91.7%,
+    rgb(251, 248, 243) 100.0%); }
+.hero + main .intro { padding-top: 10.5rem; }
 .hero-text { width: 100%; display: flex; flex-direction: column; align-items: center; }
-.hero-text > div { display: flex; flex-direction: column; align-items: center; text-shadow: 0 0 14px rgba(6, 30, 30, .7), 0 1px 3px rgba(6, 30, 30, .5); }
+.hero-text > div { display: flex; flex-direction: column; align-items: center; text-shadow: 0 0 14px rgba(2, 40, 40, .6), 0 1px 3px rgba(2, 40, 40, .45); }
 .eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: 1rem; margin-bottom: .5rem; opacity: .9; }
 .hero h1 { font-size: clamp(3.2rem, 14vw, 6.5rem); text-shadow: 0 1px 18px rgba(0,0,0,.25); }
 .amp { color: var(--sand-dark); }
@@ -84,12 +100,13 @@ p { margin: 0 0 .75rem; }
 .hero .btn.ghost { background: rgba(255,255,255,.08); color: #fff; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 
 @media (min-width: 800px) {
-  .hero { flex-direction: row; justify-content: center; gap: 5vw; color: var(--ink); padding: 3rem 6vw; }
-  .hero::after { display: none; }
+  .hero { flex-direction: row; justify-content: center; gap: 5vw; color: var(--ink); padding: 3rem 6vw; background: none; }
+  .hero::before, .hero::after { display: none; }
+  .hero + main .intro { padding-top: 4rem; }
   .hero-text { width: auto; }
   .hero-text > div { text-shadow: none; }
   .hero .btn { padding: .8rem 1.5rem; }
-  .hero-photo { position: static; order: 2; width: auto; height: min(80vh, 720px); aspect-ratio: 404 / 669; border-radius: 16px; z-index: 0; }
+  .hero-photo { position: static; order: 2; -webkit-mask-image: none; mask-image: none; width: auto; height: min(80vh, 720px); aspect-ratio: 404 / 638; border-radius: 16px; z-index: 0; }
   .hero h1 { text-shadow: none; }
   .amp, .eyebrow { color: var(--olive); opacity: 1; }
   .hero .btn { background: var(--sea); border-color: var(--sea); color: #fff; }
