@@ -1,6 +1,6 @@
 // Guest-list backend: the Google Apps Script web app URL (see README).
 // While empty, the site shows example data so the design can be reviewed.
-const API_URL = '';
+const API_URL = 'https://script.google.com/macros/s/AKfycbyHmJ4Meq6AR2wWOKTM1lo2pntcPPv0rvHxbkalY5foRP2VvUHeAfFGt3_A2yTZ8N93/exec';
 
 const WEDDING = '2027-06-11';
 const BASE_FROM = '2027-06-09'; // Palmezzo stay, always shown in the chart
