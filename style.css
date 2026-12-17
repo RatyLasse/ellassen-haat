@@ -93,7 +93,8 @@ p { margin: 0 0 .75rem; }
 }
 
 @media (min-width: 800px) {
-  .hero { min-height: calc(100svh - 3rem); flex-direction: row; justify-content: center; gap: 5vw; color: var(--ink); padding: 3rem 6vw; }
+  /* Height comes from the photo, so there is no empty band under it on tall screens */
+  .hero { min-height: 0; flex-direction: row; justify-content: center; gap: 5vw; color: var(--ink); padding: 2.5rem 6vw 1rem; }
   .hero::before, .hero::after { display: none; }
   .hero-text { width: auto; }
   .hero-text > div { text-shadow: none; }
@@ -259,7 +260,7 @@ section > .note { text-align: center; }
 @media (min-width: 1000px) {
   main { max-width: 70rem; padding: 0 2.5rem; font-size: 1.0625rem; }
   section { padding-top: 4.5rem; }
-  .intro { font-size: 1.9rem; max-width: 46rem; margin: 0 auto; padding-top: 1.5rem; }
+  .intro { font-size: 1.9rem; max-width: 46rem; margin: 0 auto; padding-top: 2.5rem; }
   .sub { font-size: 1.05rem; margin-bottom: 2.75rem; }
 
   /* Programme: the whole week at a glance, one card per day (app.js keeps them open) */
