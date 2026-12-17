@@ -17,7 +17,7 @@ Claude makes the change, publishes it and sends you the link. Refresh the site o
 Everything about guests lives in a Google Sheet that only you two can open. That sheet is your admin page.
 
 - **One row = one invitation** (a person, couple or family). Type the main guest in **Nimi**, e.g. "Anna". If the invitation includes others, type them in **Avec**, e.g. "Mikko" or "Iida & Erik". Guests can't add avecs themselves. A personal link appears in **Kutsulinkki**.
-- **Send that link** to them, e.g. on WhatsApp. When they open it, the site greets them by name. They fill in whether they're coming, how many of them are coming, dates, flights and a private message.
+- **Send that link** to them, e.g. on WhatsApp. When they open it, the site greets them by name. They fill in whether they're coming, who of them is coming, dates, flights and a private message.
 - **They can change their answers anytime** with the same link. The site also remembers them on their phone.
 - **You can fix anything** by editing the cells. The site shows the change immediately. Delete a row to remove an invitation.
 - Only people with a link can see the guest list or answer. Each guest chooses who sees their dates and flights (**Näkyvyys**): *kaikille* (all guests), *vain meille* (only you two) or *ei* (not given). **Viesti** (dietary needs etc.) is always visible only to you.
