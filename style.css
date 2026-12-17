@@ -141,7 +141,13 @@ section > .note { text-align: center; }
 .cards { display: grid; gap: 1rem; margin-top: 2rem; }
 .card { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
 .card p:last-child { margin-bottom: 0; }
-.link { text-decoration: none; font-weight: 500; display: inline-block; margin-top: .25rem; }
+.link {
+  font-weight: 500; display: inline-block; margin-top: .25rem;
+  text-decoration: underline 1px rgba(46, 94, 126, .45); text-underline-offset: .3em;
+  border-radius: 4px; -webkit-tap-highlight-color: transparent; transition: background-color .15s;
+}
+.link:hover { text-decoration-color: var(--sea); }
+.link:active { background: rgba(46, 94, 126, .12); }
 .search .link + .link { margin-left: .6rem; }
 .gallery { display: flex; gap: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: -.5rem -.5rem 1.25rem; scrollbar-width: none; }
 .gallery::-webkit-scrollbar { display: none; }
