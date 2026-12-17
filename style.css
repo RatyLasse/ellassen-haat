@@ -198,7 +198,6 @@ section > .note { text-align: center; }
 .choice label:has(input:checked) { border-color: var(--sea); background: #EEF3F5; }
 .if-yes { display: grid; gap: 1.1rem; }
 .form.no .if-yes { display: none; }
-.form.noshare .trip { display: none; }
 .trip { display: grid; gap: 1.1rem; }
 .choice.stack { flex-direction: column; align-items: flex-start; }
 .form .btn { justify-self: start; }
