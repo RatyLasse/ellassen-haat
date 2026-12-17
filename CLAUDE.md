@@ -34,7 +34,7 @@ Always write the couple as **Ella & Lasse** (Ella first).
 
 - Less is more. Every word and section must earn its place, and guests should find what they need in seconds.
 - Mobile first: most guests open the link on their phone from a chat.
-- Sections go from most to least important: Hääpäivä (programme), Matka ja majoitus, Kuka milloin (RSVP), Pukukoodi, Lahjat, Lomavinkkejä. The top navigation mirrors this order. It must fit on one line on a 360px phone, so keep labels short and the list at five links or fewer.
+- Sections go from most to least important: Hääpäivä (programme), Matka ja majoitus, Kuka milloin (RSVP), Pukukoodi, Lahjat, Päivä päivältä (optional daily activities, ke 9.6. – su 13.6.). The top navigation mirrors this order. It must fit on one line on a 360px phone, so keep labels short and the list at five links or fewer.
 - Mediterranean, calm and elegant: warm white, sand, olive, Adriatic blue. Serif headings (Cormorant Garamond), clean sans body (Jost).
 - **Never invent facts** such as times, prices, venues, phone numbers or dress code. If something is unknown, leave it out or say "coming soon".
 - Photos: only good, personal or truly beautiful ones. No bland stock photos.

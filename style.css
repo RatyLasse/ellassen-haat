@@ -123,11 +123,18 @@ section > .note { text-align: center; }
 .gallery::-webkit-scrollbar { display: none; }
 .gallery img { flex: 0 0 auto; height: 230px; width: auto; border-radius: 10px; scroll-snap-align: center; }
 
-/* Explore */
-.explore { list-style: none; padding: 0; margin: 2rem 0 0; }
-.explore li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
-.explore li:last-child { border-bottom: 0; }
-.explore strong { display: block; font-family: var(--serif); font-size: 1.35rem; font-weight: 500; }
+/* Day by day */
+.days { list-style: none; padding: 0; margin: 0 0 2rem; }
+.days li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.days li:last-child { border-bottom: 0; }
+.days .date { color: var(--muted); font-size: .85rem; line-height: 1.2; }
+.days .date b { display: block; font: 500 1.5rem/1.2 var(--serif); color: var(--olive); }
+.days h3 { font-size: 1.35rem; margin-bottom: .35rem; }
+.days p { margin: 0; }
+.days .wedding { background: var(--sand); border-radius: var(--radius); padding: 1.25rem 1rem; margin: .5rem -1rem; border-bottom: 0; }
+.days .wedding a { text-decoration: none; font-weight: 500; white-space: nowrap; }
+.card.more h3 { font-size: 1.35rem; margin-bottom: .75rem; }
+.card.more strong { font-weight: 500; }
 
 /* ---------- Who's there chart ---------- */
 .demo-note { text-align: center; font-size: .85rem; color: var(--olive); background: var(--sand); border-radius: 999px; padding: .35rem 1rem; margin: 0 auto 1rem; width: fit-content; }
