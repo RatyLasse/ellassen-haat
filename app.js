@@ -218,3 +218,12 @@ form.addEventListener('submit', async (e) => {
 });
 
 load();
+
+// Phone menu: see-through over the photo, frosted bar once the page is scrolled
+(function () {
+  var nav = document.querySelector('.nav');
+  if (!nav) return;
+  function update() { nav.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
