@@ -260,6 +260,7 @@ section > .note { text-align: center; }
 
 @media (min-width: 700px) {
   .cards { grid-template-columns: 1fr 1fr; }
+  .card.palmezzo { grid-column: 1 / -1; }
   h2 { font-size: 2.8rem; }
 }
 /* ---------- Desktop: use the extra width (phones are unaffected) ---------- */
@@ -280,15 +281,13 @@ section > .note { text-align: center; }
   .days details p + p { margin-top: 0; }
   .days .timeline { margin: 0 0 .5rem; }
 
-  /* Travel: flights next to the map, Palmezzo below with photos and text side by side */
+  /* Travel: Palmezzo next to its map, flights and accommodation below */
   .cards { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .card { padding: 2rem; }
+  .card.palmezzo { grid-column: auto; }
   .map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); min-height: 18rem; }
   .map iframe { display: block; width: 100%; height: 100%; border: 0; }
-  .card.palmezzo { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; align-content: center; }
-  .card.palmezzo .gallery { grid-row: 1 / span 9; margin: 0; }
-  .card.palmezzo > :not(.gallery) { grid-column: 2; }
-  .card.palmezzo h3 { margin-top: .25rem; }
+  .card.palmezzo .gallery { margin: 0 0 1.5rem; }
   .card .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 9.5rem 9.5rem; overflow: visible; }
   .card .gallery img { width: 100%; height: 100%; object-fit: cover; }
   .card .gallery img:first-child { grid-row: span 2; }
