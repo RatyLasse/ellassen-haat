@@ -232,3 +232,8 @@ section > .note { text-align: center; }
   h2 { font-size: 2.8rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* RSVP button label: swapped before first paint if this device has already answered */
+.if-answered { display: none; }
+.answered .if-answered { display: inline; }
+.answered .if-new { display: none; }

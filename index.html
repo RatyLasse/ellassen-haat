@@ -29,6 +29,13 @@
       }).catch(function () {});
     })();
   </script>
+  <script>
+    // Already answered on this device? Show "Muokkaa ilmoittautumista" from the very first paint.
+    try {
+      var d = JSON.parse(localStorage.getItem('ellassen-haat.data'));
+      if (d && d.me && d.me.attending && d.k === localStorage.getItem('ellassen-haat.k')) document.documentElement.classList.add('answered');
+    } catch (e) {}
+  </script>
 </head>
 <body>
 
@@ -51,7 +58,7 @@
     <p class="when">Perjantaina 11.6.2027<br>Trogir, Kroatia</p>
     <p class="countdown" id="countdown"></p>
     <div class="cta">
-      <a class="btn" href="#guests" data-open-form>Ilmoittaudu</a>
+      <a class="btn" href="#guests" data-open-form><span class="if-new">Ilmoittaudu</span><span class="if-answered">Muokkaa ilmoittautumista</span></a>
       <a class="btn ghost" href="ellan-ja-lassen-haat-11-6-2027.ics">Tallenna kalenteriin</a>
     </div>
   </div>
@@ -153,7 +160,7 @@
       <div id="flight-list"></div>
     </details>
 
-    <button class="btn" id="open-form" type="button">Ilmoittaudu</button>
+    <button class="btn" id="open-form" type="button"><span class="if-new">Ilmoittaudu</span><span class="if-answered">Muokkaa ilmoittautumista</span></button>
 
     <form id="rsvp" class="form" hidden novalidate>
       <h3 id="greeting">Hei!</h3>
