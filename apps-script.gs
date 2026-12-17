@@ -11,6 +11,9 @@
  * "Näkyvyys" is each guest's own choice for their dates and flights:
  *   kaikille = shown to all invited guests, vain meille = only you two see them, ei = not given.
  * "Viesti" is always private.
+ *
+ * "Avec" is yours to fill in: who else the invitation covers, e.g. "Kaija" or "Iida & Erik".
+ * Guests can't add or change avecs themselves; they only say how many of them are coming.
  */
 const SITE_URL = 'https://ratylasse.github.io/ellassen-haat/';
 const SHEET = 'Vieraat';
@@ -103,6 +106,10 @@ function rows_() {
   });
 }
 
+// Everyone on one invitation: the name plus the avec(s) you typed in.
+const names_ = (r) => [r.name, ...String(r.avec || '').split(/\s*(?:,|&|\+|\sja\s)\s*/)].map((s) => s.trim()).filter(Boolean);
+const joinNames_ = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' & ' + a[a.length - 1]);
+
 const json_ = (o) => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 const isYes_ = (v) => !/^(ei|no|n)$/i.test(v || '');
 
@@ -110,7 +117,7 @@ function publicList_(rows) {
   return rows
     .filter((r) => r.name && r.attending && isYes_(r.attending) && /^kaikille$/i.test(r.share) && r.arrive && r.depart)
     .map((r) => ({
-      name: r.avec ? r.name + ' & ' + r.avec : r.name,
+      name: joinNames_(names_(r)),
       people: Number(r.people) || 1,
       arrive: r.arrive, depart: r.depart, flightIn: r.flightIn, flightOut: r.flightOut,
     }));
@@ -118,9 +125,9 @@ function publicList_(rows) {
 
 function mine_(r) {
   return {
-    name: r.name, attending: r.attending ? (isYes_(r.attending) ? 'yes' : 'no') : '',
+    name: joinNames_(names_(r)), size: names_(r).length, attending: r.attending ? (isYes_(r.attending) ? 'yes' : 'no') : '',
     share: /^kaikille$/i.test(r.share) ? 'all' : /^ei$/i.test(r.share) ? 'none' : r.share ? 'us' : '',
-    people: r.people, avec: r.avec, arrive: r.arrive, depart: r.depart,
+    people: r.people, arrive: r.arrive, depart: r.depart,
     flightIn: r.flightIn, flightOut: r.flightOut, message: r.message,
   };
 }
@@ -144,12 +151,13 @@ function doPost(e) {
     const me = d.k ? rows_().find((r) => r.code && r.code === d.k) : null;
     if (!me) return json_({ ok: false, error: 'invalid' });
     const yes = d.attending !== 'no';
+    const size = names_(me).length;
     const share = d.share === 'all' ? 'all' : d.share === 'none' ? 'none' : 'us';
     const trip = yes && share !== 'none';
     const set = {
       attending: yes ? 'kyllä' : 'ei',
-      people: yes ? Math.min(Math.max(parseInt(d.people, 10) || 1, 1), 12) : '',
-      avec: yes ? clean(d.avec, 60) : '',
+      people: yes ? Math.min(Math.max(parseInt(d.people, 10) || size, 1), size) : '',
+      avec: me.avec, // set by Ella & Lasse, never by the guest
       share: yes ? { all: 'kaikille', us: 'vain meille', none: 'ei' }[share] : '',
       arrive: trip && isDate(d.arrive) ? d.arrive : '',
       depart: trip && isDate(d.depart) ? d.depart : '',

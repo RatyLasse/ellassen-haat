@@ -165,14 +165,9 @@
       </fieldset>
 
       <div class="if-yes">
-        <div class="row">
-          <label>Henkilömäärä
-            <input name="people" type="number" min="1" max="12" value="1" inputmode="numeric">
-          </label>
-          <label>Avec <span class="opt">nimi, jos tuot</span>
-            <input name="avec" maxlength="60" placeholder="esim. Pekka">
-          </label>
-        </div>
+        <label id="people" hidden>Montako teistä tulee?
+          <input name="people" type="number" min="1" max="12" value="1" inputmode="numeric">
+        </label>
 
         <fieldset class="choice stack">
           <legend>Kenelle näytetään matkasi päivät ja lennot?</legend>

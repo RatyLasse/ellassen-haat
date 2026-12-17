@@ -105,7 +105,7 @@ function renderFlights(list) {
 // ---------- RSVP form ----------
 const form = $('#rsvp');
 const status = (msg, cls = '') => { const el = $('#form-status'); el.className = 'status ' + cls; el.innerHTML = msg; };
-const FIELDS = ['people', 'avec', 'arrive', 'depart', 'flightIn', 'flightOut', 'message'];
+const FIELDS = ['people', 'arrive', 'depart', 'flightIn', 'flightOut', 'message'];
 const syncForm = () => {
   form.classList.toggle('no', form.attending.value === 'no');
   form.classList.toggle('noshare', form.share.value === 'none');
@@ -126,6 +126,11 @@ form.addEventListener('change', syncForm);
 
 function fillForm(me) {
   $('#greeting').textContent = `Hei ${me.name}!`;
+  // People count only matters when the invitation covers more than one person (avecs are set by Ella & Lasse).
+  const size = Number(me.size) || 1;
+  $('#people').hidden = size < 2;
+  form.people.max = size;
+  form.people.value = size;
   for (const k of FIELDS) if (me[k]) form[k].value = me[k];
   if (me.share) form.share.value = me.share;
   if (me.attending) {
@@ -145,7 +150,7 @@ function noInvite(msg) {
 async function load() {
   if (!API_URL) {
     $('#demo-note').hidden = false;
-    fillForm({ name: 'Anna & Mikko' });
+    fillForm({ name: 'Anna & Mikko', size: 2 });
     return renderChart(EXAMPLE);
   }
   if (!code) return noInvite('Ilmoittautuminen ja vieraslista avautuvat henkilökohtaisesta kutsulinkistä, jonka saat meiltä.');
