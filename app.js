@@ -152,6 +152,15 @@ function fillForm(me) {
   syncForm();
 }
 
+// Phone numbers in the footer: they come from the guest sheet, only for invite-link holders.
+const telHref = (p) => { const d = p.replace(/[^\d+]/g, ''); return 'tel:' + (d.startsWith('0') ? '+358' + d.slice(1) : d); };
+function renderContacts(list) {
+  const el = $('#phones');
+  if (!el) return;
+  el.innerHTML = (list || []).map((c) => `${esc(c.name)} <a href="${esc(telHref(c.phone))}">${esc(c.phone)}</a>`).join('<br>');
+  el.hidden = !el.innerHTML;
+}
+
 // Without an invite link there's nothing to fill in: show a short note instead.
 function noInvite(msg) {
   $('#open-form').hidden = true;
@@ -171,6 +180,7 @@ async function load(afterSave) {
   if (cached && cached.k === code) {
     fillForm(cached.me);
     renderChart(cached.guests || []);
+    renderContacts(cached.contacts);
   } else cached = null;
   try {
     const res = await fetch(`${API_URL}?k=${encodeURIComponent(code)}`);
@@ -178,11 +188,13 @@ async function load(afterSave) {
     if (!data.ok) {
       localStorage.removeItem(KEY);
       localStorage.removeItem(CACHE);
+      renderContacts([]);
       return noInvite('Kutsulinkki ei toimi. Laita viestiä Ellalle tai Lasselle, niin korjataan.');
     }
-    localStorage.setItem(CACHE, JSON.stringify({ k: code, me: data.me, guests: data.guests }));
+    localStorage.setItem(CACHE, JSON.stringify({ k: code, me: data.me, guests: data.guests, contacts: data.contacts }));
     if (form.hidden || afterSave) fillForm(data.me); // don't overwrite answers the guest is already editing
     renderChart(data.guests || []);
+    renderContacts(data.contacts);
   } catch {
     if (!cached) $('#chart').innerHTML = '<p class="note">Vieraslistaa ei saatu ladattua. Kokeile hetken päästä uudelleen.</p>';
   }

@@ -15,6 +15,9 @@
  *
  * "Avec" is yours to fill in: who else the invitation covers, e.g. "Kaija" or "Iida & Erik".
  * Guests can't add or change avecs themselves; they only tick who of them is coming ("Tulijat").
+ *
+ * The "Yhteystiedot" sheet holds your phone numbers. The site shows them in the footer only to
+ * guests who open their invite link, so the numbers never sit in the public code on GitHub.
  */
 const SITE_URL = 'https://ratylasse.github.io/ellassen-haat/';
 const SHEET = 'Vieraat';
@@ -24,6 +27,7 @@ const COLS = {
   message: 'Viesti', updated: 'Päivitetty', code: 'Koodi',
 };
 const KEYS = Object.keys(COLS);
+const CONTACTS = 'Yhteystiedot';
 const col = (k) => KEYS.indexOf(k) + 1;
 
 function sheet_() {
@@ -39,6 +43,24 @@ function sheet_() {
     sh.setColumnWidth(col('link'), 320);
   }
   return sh;
+}
+
+// Your phone numbers, one per row: Nimi | Puhelin. Created with your names the first time.
+function contacts_() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(CONTACTS);
+  if (!sh) {
+    sh = ss.insertSheet(CONTACTS);
+    sh.getRange(1, 1, 3, 2).setValues([['Nimi', 'Puhelin'], ['Ella', ''], ['Lasse', '']]);
+    sh.getRange('B:B').setNumberFormat('@'); // keep the leading zero
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, 2).setFontWeight('bold');
+  }
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  return sh.getRange(2, 1, n, 2).getDisplayValues()
+    .map((r) => ({ name: r[0].trim(), phone: r[1].trim() }))
+    .filter((c) => c.name && c.phone);
 }
 
 function newCode_() {
@@ -90,6 +112,7 @@ function onEdit(e) {
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Häät').addItem('Luo puuttuvat kutsulinkit', 'fillLinks').addToUi();
   sheet_();
+  contacts_();
 }
 
 function rows_() {
@@ -145,7 +168,7 @@ function doGet(e) {
   const rows = rows_();
   const me = k ? rows.find((r) => r.code && r.code === k) : null;
   if (!me) return json_({ ok: false, error: 'invalid' });
-  return json_({ ok: true, me: mine_(me), guests: publicList_(rows) });
+  return json_({ ok: true, me: mine_(me), guests: publicList_(rows), contacts: contacts_() });
 }
 
 function doPost(e) {
