@@ -46,6 +46,7 @@ function sheet_() {
 }
 
 // Your phone numbers, one per row: Nimi | Puhelin. Created with your names the first time.
+// A row with a web link instead of a number (e.g. the WhatsApp group) shows as a link named by Nimi.
 function contacts_() {
   const ss = SpreadsheetApp.getActive();
   let sh = ss.getSheetByName(CONTACTS);

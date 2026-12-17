@@ -157,7 +157,13 @@ const telHref = (p) => { const d = p.replace(/[^\d+]/g, ''); return 'tel:' + (d.
 function renderContacts(list) {
   const el = $('#phones');
   if (!el) return;
-  el.innerHTML = (list || []).map((c) => `${esc(c.name)} <a href="${esc(telHref(c.phone))}">${esc(c.phone)}</a>`).join('<br>');
+  // A row whose value is a web link (e.g. the WhatsApp group) shows as a link named by its first column.
+  const isLink = (c) => /^https:\/\//.test(c.phone);
+  const rows = list || [];
+  el.innerHTML = [
+    ...rows.filter(isLink).map((c) => `<a href="${esc(c.phone)}" target="_blank" rel="noopener">${esc(c.name)}&nbsp;↗</a>`),
+    ...rows.filter((c) => !isLink(c)).map((c) => `${esc(c.name)} <a href="${esc(telHref(c.phone))}">${esc(c.phone)}</a>`),
+  ].join('<br>');
   el.hidden = !el.innerHTML;
 }
 
