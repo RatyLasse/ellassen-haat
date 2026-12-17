@@ -1,5 +1,6 @@
 # Manual quality check of the live site (performance, accessibility, best practices, SEO).
 # Run: gh workflow run lighthouse.yml   → reports are saved as the run's "lighthouse" artifact.
+# Shared GitHub runners are sometimes slow, so mobile runs 3 times: look at the median.
 name: Lighthouse
 on: workflow_dispatch
 jobs:
@@ -8,10 +9,10 @@ jobs:
     env:
       URL: https://ratylasse.github.io/ellassen-haat/
     steps:
-      - name: Run Lighthouse (mobile and desktop)
+      - name: Run Lighthouse (3× mobile, 1× desktop)
         run: |
           FLAGS='--quiet --chrome-flags=--headless=new --output=json --output=html'
-          npx -y lighthouse "$URL" $FLAGS --output-path=./mobile
+          for i in 1 2 3; do npx -y lighthouse "$URL" $FLAGS --output-path=./mobile-$i; done
           npx -y lighthouse "$URL" $FLAGS --preset=desktop --output-path=./desktop
       - uses: actions/upload-artifact@v4
         with:
