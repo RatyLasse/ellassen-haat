@@ -49,6 +49,12 @@ Always write the couple as **Ella & Lasse** (Ella first).
 - Dress code (Pukukoodi section): my draft "Kesäinen juhlava". Ella will develop it further (colours, inspiration photos, sketches). The section in index.html is a template with comments showing where to add things. Keep its colours in the site palette.
 - Flights: Finnair flies HEL–SPU direct Apr–Oct 2027. Norwegian has flown it in summers (2027 not confirmed yet). Air Serbia HEL–BEG resumes Apr 2027 (Mon/Thu/Sun), but a BEG–SPU connection is unconfirmed, so it's not on the site. The site links to a live Google Flights search (no flight API: free ones no longer exist and keys can't live on a public static site).
 
+## Accommodation and trip length (background, handle with discretion)
+
+- Guests book their own flights and accommodation. That is the baseline the site states.
+- Ella & Lasse will privately invite the few guests who stay at Palmezzo. The site must not mention Palmezzo's capacity, who stays there, or anything that makes other guests feel left out. Palmezzo is presented only as the shared meeting place ("tukikohta").
+- Ella & Lasse will likely stay in Croatia longer than 9–13 June, maybe moving on 13.6. to another (cheaper) place nearby for a few days with friends who want to extend. Not confirmed: don't put it on the site until they ask.
+
 ## Still open (ask before adding)
 
 Dinner restaurant, exact times, who stays at Palmezzo, prices, airport transfers, final dress code, RSVP deadline, contact details.
