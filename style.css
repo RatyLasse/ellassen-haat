@@ -53,22 +53,22 @@ p { margin: 0 0 .75rem; }
 /* ---------- Hero ----------
    Phone: the tall aerial photo fills the screen, text sits on a soft dark fade at the top.
    Wide screens: text on the left, photo on the right in its natural shape. */
-/* Phone: the photo sits at the top, uncovered, so the house and yard are fully visible.
-   All text sits below the yard, over the sea, which fades into a matching solid colour. */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
-  min-height: calc(100svh - 3rem);
+  min-height: max(calc(100svh - 3rem), 44rem);
   display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
   text-align: center; color: #fff;
-  background: #033432;
-  padding: calc(100vw * 1.777 * .68) 1.5rem 1.75rem;
+  padding: 2rem 1.5rem 1.75rem;
 }
-.hero-photo { position: absolute; top: 0; left: 0; width: 100%; height: auto; z-index: -2;
-  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent); mask-image: linear-gradient(to bottom, #000 88%, transparent); }
-.hero::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100vw * 1.777 * .6); bottom: 0; z-index: -1;
-  background: linear-gradient(to bottom, rgba(3, 52, 50, 0), rgba(3, 52, 50, .88) calc(100vw * 1.777 * .08)); }
+/* Phone: the photo fills the screen with the house and yard in the upper part;
+   all text sits low, over the sea, on a long, eased fade so there is no visible edge. */
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 100%; z-index: -2; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to bottom,
+    rgba(6, 30, 30, 0) 44%, rgba(6, 30, 30, .07) 48%, rgba(6, 30, 30, .22) 52%, rgba(6, 30, 30, .42) 56%,
+    rgba(6, 30, 30, .6) 60%, rgba(6, 30, 30, .72) 64%, rgba(6, 30, 30, .79) 69%, rgba(6, 30, 30, .82) 100%); }
 .hero-text { width: 100%; display: flex; flex-direction: column; align-items: center; }
-.hero-text > div { display: flex; flex-direction: column; align-items: center; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.hero-text > div { display: flex; flex-direction: column; align-items: center; text-shadow: 0 0 14px rgba(6, 30, 30, .7), 0 1px 3px rgba(6, 30, 30, .5); }
 .eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: 1rem; margin-bottom: .5rem; opacity: .9; }
 .hero h1 { font-size: clamp(3.2rem, 14vw, 6.5rem); text-shadow: 0 1px 18px rgba(0,0,0,.25); }
 .amp { font-style: italic; color: var(--sand-dark); }
@@ -81,12 +81,12 @@ p { margin: 0 0 .75rem; }
 .hero .btn.ghost { background: rgba(255,255,255,.08); color: #fff; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 
 @media (min-width: 800px) {
-  .hero { flex-direction: row; justify-content: center; gap: 5vw; color: var(--ink); padding: 3rem 6vw; background: none; }
+  .hero { flex-direction: row; justify-content: center; gap: 5vw; color: var(--ink); padding: 3rem 6vw; }
   .hero::after { display: none; }
   .hero-text { width: auto; }
   .hero-text > div { text-shadow: none; }
   .hero .btn { padding: .8rem 1.5rem; }
-  .hero-photo { position: static; order: 2; -webkit-mask-image: none; mask-image: none; width: auto; height: min(80vh, 720px); aspect-ratio: 9 / 16; border-radius: 16px; z-index: 0; }
+  .hero-photo { position: static; order: 2; width: auto; height: min(80vh, 720px); aspect-ratio: 404 / 638; border-radius: 16px; z-index: 0; }
   .hero h1 { text-shadow: none; }
   .amp, .eyebrow { color: var(--olive); opacity: 1; }
   .hero .btn { background: var(--sea); border-color: var(--sea); color: #fff; }
