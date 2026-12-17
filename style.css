@@ -13,6 +13,7 @@
   --sans: "Jost", system-ui, sans-serif;
   --radius: 14px;
 }
+[hidden] { display: none !important; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 4rem; -webkit-text-size-adjust: 100%; }
