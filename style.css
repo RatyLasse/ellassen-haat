@@ -235,6 +235,8 @@ section > .note { text-align: center; }
 
 /* ---------- Footer ---------- */
 .footer { text-align: center; color: var(--muted); padding: 5rem 1.5rem calc(3rem + env(safe-area-inset-bottom)); font-size: .95rem; }
+.footer .phones { line-height: 1.9; }
+.footer .phones a { color: var(--sea); text-decoration: none; white-space: nowrap; }
 .footer .sign { font-family: var(--serif); font-size: 1.6rem; color: var(--olive); margin-top: 1.5rem; }
 
 @media (min-width: 700px) {
