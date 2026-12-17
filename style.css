@@ -100,7 +100,7 @@ p { margin: 0 0 .75rem; }
   .hero h1 { font-size: clamp(3.6rem, 16vw, 6.5rem); text-shadow: none; }
   .hero .btn { padding: .8rem 1.5rem; background: var(--sea); border-color: var(--sea); color: #fff; }
   .hero .btn.ghost { background: transparent; color: var(--sea); backdrop-filter: none; }
-  .hero-photo { position: static; order: 2; width: auto; height: min(80vh, 720px); aspect-ratio: 414 / 756; border-radius: 16px; z-index: 0; }
+  .hero-photo { position: static; order: 2; width: auto; height: min(80vh, 720px); aspect-ratio: 734 / 1345; border-radius: 16px; z-index: 0; }
   .amp, .eyebrow { color: var(--olive); opacity: 1; }
 }
 
