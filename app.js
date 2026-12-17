@@ -6,6 +6,7 @@ const WEDDING = '2027-06-11';
 const BASE_FROM = '2027-06-09'; // Palmezzo stay, always shown in the chart
 const BASE_TO = '2027-06-13';
 const KEY = 'ellassen-haat.k'; // personal invite code, remembered on this device
+const CACHE = 'ellassen-haat.data'; // last guest-list answer, so a return visit shows it instantly
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -156,24 +157,33 @@ function noInvite(msg) {
   $('#chart').innerHTML = `<p class="note invite-note">${msg}</p>`;
 }
 
-async function load() {
+async function load(afterSave) {
   if (!API_URL) {
     $('#demo-note').hidden = false;
     fillForm({ name: 'Anna & Mikko', invited: ['Anna', 'Mikko'] });
     return renderChart(EXAMPLE);
   }
   if (!code) return noInvite('Ilmoittautuminen ja vieraslista avautuvat henkilökohtaisesta kutsulinkistä, jonka saat meiltä.');
+  // Show what we got last time right away (Apps Script takes a second or two), then refresh.
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(CACHE)); } catch {}
+  if (cached && cached.k === code) {
+    fillForm(cached.me);
+    renderChart(cached.guests || []);
+  } else cached = null;
   try {
     const res = await fetch(`${API_URL}?k=${encodeURIComponent(code)}`);
     const data = await res.json();
     if (!data.ok) {
       localStorage.removeItem(KEY);
+      localStorage.removeItem(CACHE);
       return noInvite('Kutsulinkki ei toimi. Laita viestiä Ellalle tai Lasselle, niin korjataan.');
     }
-    fillForm(data.me);
+    localStorage.setItem(CACHE, JSON.stringify({ k: code, me: data.me, guests: data.guests }));
+    if (form.hidden || afterSave) fillForm(data.me); // don't overwrite answers the guest is already editing
     renderChart(data.guests || []);
   } catch {
-    $('#chart').innerHTML = '<p class="note">Vieraslistaa ei saatu ladattua. Kokeile hetken päästä uudelleen.</p>';
+    if (!cached) $('#chart').innerHTML = '<p class="note">Vieraslistaa ei saatu ladattua. Kokeile hetken päästä uudelleen.</p>';
   }
 }
 
@@ -198,7 +208,7 @@ form.addEventListener('submit', async (e) => {
     const out = await res.json();
     if (!out.ok) throw new Error(out.error);
     status('Tallennettu, kiitos! ♡ Voit muuttaa tietoja milloin vain samasta kutsulinkistä.', 'ok');
-    load();
+    load(true);
   } catch {
     status('Jokin meni vikaan. Yritä uudelleen tai laita meille viestiä.', 'err');
   } finally {
