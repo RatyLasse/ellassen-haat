@@ -105,7 +105,7 @@ function renderFlights(list) {
 // ---------- RSVP form ----------
 const form = $('#rsvp');
 const status = (msg, cls = '') => { const el = $('#form-status'); el.className = 'status ' + cls; el.innerHTML = msg; };
-const FIELDS = ['people', 'arrive', 'depart', 'flightIn', 'flightOut', 'message'];
+const FIELDS = ['arrive', 'depart', 'flightIn', 'flightOut', 'message'];
 const syncForm = () => {
   form.classList.toggle('no', form.attending.value === 'no');
   form.classList.toggle('noshare', form.share.value === 'none');
@@ -126,11 +126,12 @@ form.addEventListener('change', syncForm);
 
 function fillForm(me) {
   $('#greeting').textContent = `Hei ${me.name}!`;
-  // People count only matters when the invitation covers more than one person (avecs are set by Ella & Lasse).
-  const size = Number(me.size) || 1;
-  $('#people').hidden = size < 2;
-  form.people.max = size;
-  form.people.value = size;
+  // Who's coming: one checkbox per invited person (avecs are set by Ella & Lasse), shown only for 2+.
+  const invited = me.invited || [me.name];
+  const coming = me.coming || invited;
+  $('#people').hidden = invited.length < 2;
+  $('#people-list').innerHTML = invited.map((n) =>
+    `<label><input type="checkbox" name="coming" value="${esc(n)}"${coming.includes(n) ? ' checked' : ''}> ${esc(n)}</label>`).join('');
   for (const k of FIELDS) if (me[k]) form[k].value = me[k];
   if (me.share) form.share.value = me.share;
   if (me.attending) {
@@ -150,7 +151,7 @@ function noInvite(msg) {
 async function load() {
   if (!API_URL) {
     $('#demo-note').hidden = false;
-    fillForm({ name: 'Anna & Mikko', size: 2 });
+    fillForm({ name: 'Anna & Mikko', invited: ['Anna', 'Mikko'] });
     return renderChart(EXAMPLE);
   }
   if (!code) return noInvite('Ilmoittautuminen ja vieraslista avautuvat henkilökohtaisesta kutsulinkistä, jonka saat meiltä.');
@@ -171,7 +172,10 @@ async function load() {
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!API_URL) return status('Tämä on esimerkki. Ilmoittautuminen aukeaa pian!', 'err');
-  const data = Object.fromEntries(new FormData(form));
+  const fd = new FormData(form);
+  const data = Object.fromEntries(fd);
+  data.coming = fd.getAll('coming');
+  if (data.attending === 'yes' && !$('#people').hidden && !data.coming.length) return status('Valitse ainakin yksi, joka tulee.', 'err');
   if (data.attending === 'yes' && data.share !== 'none' && (!data.arrive || !data.depart || data.depart < data.arrive)) return status('Tarkista päivät: lähtöpäivä ei voi olla ennen tulopäivää.', 'err');
   data.k = code;
 

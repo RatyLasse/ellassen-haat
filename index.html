@@ -165,9 +165,10 @@
       </fieldset>
 
       <div class="if-yes">
-        <label id="people" hidden>Montako teistä tulee?
-          <input name="people" type="number" min="1" max="12" value="1" inputmode="numeric">
-        </label>
+        <fieldset id="people" class="choice" hidden>
+          <legend>Kuka teistä tulee?</legend>
+          <div id="people-list" class="choice"></div>
+        </fieldset>
 
         <fieldset class="choice stack">
           <legend>Kenelle näytetään matkasi päivät ja lennot?</legend>
