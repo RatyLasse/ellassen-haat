@@ -247,3 +247,24 @@ load();
   history.replaceState(null, '', '#' + old);
   document.getElementById(old).scrollIntoView();
 })();
+
+// Desktop: the programme shows every day open as cards, and the travel section gets a map
+(function () {
+  const wide = matchMedia('(min-width: 1000px)');
+  const days = document.querySelectorAll('.days details');
+  const map = document.getElementById('map');
+  function sync() {
+    if (!wide.matches) return;
+    days.forEach(d => { d.open = true; });
+    if (map && !map.firstChild) {
+      const f = document.createElement('iframe');
+      f.src = map.dataset.src; f.title = 'Palmezzo kartalla'; f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      map.appendChild(f); map.hidden = false;
+    }
+  }
+  document.querySelectorAll('.days summary').forEach(s =>
+    s.addEventListener('click', e => { if (wide.matches) e.preventDefault(); }));
+  wide.addEventListener('change', sync);
+  sync();
+})();

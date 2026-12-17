@@ -258,23 +258,31 @@ section > .note { text-align: center; }
 /* ---------- Desktop: use the extra width (phones are unaffected) ---------- */
 @media (min-width: 1000px) {
   main { max-width: 70rem; padding: 0 2.5rem; font-size: 1.0625rem; }
-  section { padding-top: 6rem; }
-  .intro { font-size: 1.9rem; max-width: 46rem; margin: 0 auto; padding-top: 5.5rem; }
+  section { padding-top: 4.5rem; }
+  .intro { font-size: 1.9rem; max-width: 46rem; margin: 0 auto; padding-top: 1.5rem; }
   .sub { font-size: 1.05rem; margin-bottom: 2.75rem; }
 
-  /* Programme: a wider list with roomier rows */
-  .days { max-width: 54rem; margin: 0 auto 1rem; }
-  .days summary { grid-template-columns: 5rem 1fr auto; padding: 1.25rem 0; }
-  .days .title { font-size: 1.6rem; }
-  .days details p { padding-left: 6rem; padding-right: 3rem; }
-  .days .wedding { padding: 0 1.5rem; margin: .5rem -1.5rem; }
-  .days .timeline { margin-left: 6rem; max-width: 30rem; }
+  /* Programme: the whole week at a glance, one card per day (app.js keeps them open) */
+  .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 0; }
+  .days > li, .days .wedding { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.75rem; margin: 0; }
+  .days .wedding { background: var(--sand); border-color: var(--sand); }
+  .days summary { grid-template-columns: 3.5rem 1fr; padding: 0 0 1rem; cursor: default; }
+  .days summary::after { display: none; }
+  .days .title { font-size: 1.5rem; }
+  .days details p { padding: 0 0 .75rem; font-size: 1rem; }
+  .days details p + p { margin-top: 0; }
+  .days .timeline { margin: 0 0 .5rem; }
 
-  /* Travel: wider cards, flights card narrower than the Palmezzo card */
-  .cards { grid-template-columns: 2fr 3fr; gap: 1.5rem; align-items: start; }
+  /* Travel: flights next to the map, Palmezzo below with photos and text side by side */
+  .cards { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .card { padding: 2rem; }
-  /* All three photos visible at once: one big, two small */
-  .card .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 9.5rem 9.5rem; overflow: visible; margin: -.75rem -.75rem 1.5rem; }
+  .map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); min-height: 18rem; }
+  .map iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .card.palmezzo { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; align-content: center; }
+  .card.palmezzo .gallery { grid-row: 1 / span 9; margin: 0; }
+  .card.palmezzo > :not(.gallery) { grid-column: 2; }
+  .card.palmezzo h3 { margin-top: .25rem; }
+  .card .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 9.5rem 9.5rem; overflow: visible; }
   .card .gallery img { width: 100%; height: 100%; object-fit: cover; }
   .card .gallery img:first-child { grid-row: span 2; }
 
