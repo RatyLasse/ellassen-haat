@@ -206,6 +206,8 @@ section > .note { text-align: center; }
 .status { margin: 0; font-size: .95rem; }
 .status.ok { color: var(--olive); }
 .status.err { color: #A3442E; }
+#people-err { flex-basis: 100%; font-size: .9rem; }
+#people.invalid label { border-color: #A3442E; }
 .status button { font: inherit; color: var(--sea); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 
 /* Dress code */

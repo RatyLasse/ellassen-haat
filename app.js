@@ -123,10 +123,14 @@ document.querySelectorAll('[data-open-form]').forEach((a) => a.addEventListener(
   else $('#guests').scrollIntoView({ behavior: 'smooth' });
 }));
 form.addEventListener('change', syncForm);
-// Saying yes means at least one person is coming: the last ticked box can't be unticked.
-form.addEventListener('change', (e) => {
-  if (e.target.name === 'coming' && !form.querySelector('[name=coming]:checked')) e.target.checked = true;
-});
+// Saying yes needs at least one person ticked: say so right under the boxes, as soon as it happens.
+const checkPeople = () => {
+  const bad = form.attending.value === 'yes' && !$('#people').hidden && !form.querySelector('[name=coming]:checked');
+  $('#people').classList.toggle('invalid', bad);
+  $('#people-err').hidden = !bad;
+  return !bad;
+};
+form.addEventListener('change', checkPeople);
 
 function fillForm(me) {
   $('#greeting').textContent = `Hei ${me.name}!`;
@@ -179,7 +183,7 @@ form.addEventListener('submit', async (e) => {
   const fd = new FormData(form);
   const data = Object.fromEntries(fd);
   data.coming = fd.getAll('coming');
-  if (data.attending === 'yes' && !$('#people').hidden && !data.coming.length) return status('Valitse ainakin yksi, joka tulee.', 'err');
+  if (!checkPeople()) return $('#people').scrollIntoView({ behavior: 'smooth', block: 'center' });
   if (data.attending === 'yes' && data.share !== 'none') {
     if (!data.arrive !== !data.depart) return status('Täytä sekä tulo- että lähtöpäivä, tai jätä molemmat tyhjiksi.', 'err');
     if (data.arrive && data.depart < data.arrive) return status('Tarkista päivät: lähtöpäivä ei voi olla ennen tulopäivää.', 'err');
