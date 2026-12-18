@@ -28,15 +28,20 @@ jobs:
           # Cache-busting so phones always get the latest CSS/JS
           sed -i "s/?v=dev/?v=${GITHUB_SHA::7}/g" _site/index.html
           echo "${GITHUB_SHA::7}" > _site/version.txt
-          # Menu links must point to the section named after the link text (Matka → #matka)
+          # Link #, menu label and section heading must all match (Matka ja majoitus → #matka-ja-majoitus)
           python3 - <<'PY'
           import re
           html = open('index.html', encoding='utf-8').read()
+          slug = lambda t: re.sub(r'<[^>]+>', '', t).strip().lower().replace('ä', 'a').replace('ö', 'o').replace('å', 'a').replace(' ', '-')
+          heads = {sid: re.sub(r'<[^>]+>', '', h).strip() for sid, h in re.findall(r'<section id="([^"]+)"[^>]*>\s*<h2>(.*?)</h2>', html, re.S)}
+          assert heads, 'No sections found'
+          for sid, h in heads.items():
+              assert slug(h) == sid, f'Section heading "{h}" has id="{sid}", should be id="{slug(h)}"'
           nav = re.search(r'<div class="links">(.*?)</div>', html, re.S).group(1)
           for href, label in re.findall(r'<a href="#([^"]+)">([^<]+)</a>', nav):
-              want = label.strip().lower().replace('ä', 'a').replace('ö', 'o').replace('å', 'a').replace(' ', '-')
-              assert href == want, f'Menu link "{label}" goes to #{href}, should be #{want}'
-              assert f'id="{href}"' in html, f'No section with id="{href}"'
+              assert href == slug(label), f'Menu link "{label}" goes to #{href}, should be #{slug(label)}'
+              assert href in heads, f'No section with id="{href}"'
+              assert heads[href] == label.strip(), f'Menu says "{label}" but the heading says "{heads[href]}"'
           PY
           # Inline the small stylesheet so the first paint doesn't wait for a separate CSS file
           python3 - <<'PY'

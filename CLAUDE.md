@@ -20,7 +20,7 @@ If something is unclear, ask one short question instead of guessing.
 
 - `index.html`: all the text and sections. Most requests only touch this.
 - `style.css`: look and feel (colours are at the top).
-- `app.js`: countdown, "Kuka milloin" chart and RSVP form. `API_URL` at the top connects the guest list.
+- `app.js`: countdown, "Vieraat" chart and RSVP form. `API_URL` at the top connects the guest list.
 - `apps-script.gs`: the guest-list backend. It runs inside Ella & Lasse's Google Sheet, not on GitHub. If you change it, tell them to paste it into the sheet again (README, step 3) and to choose **Deploy → Manage deployments → Edit → New version**.
 - `images/`: photos (create the folder when needed). Resize to max 2000px wide, under 400 KB.
 - `og.png`: the preview image shown when the link is shared in chats.
@@ -34,7 +34,8 @@ Always write the couple as **Ella & Lasse** (Ella first).
 
 - Less is more. Every word and section must earn its place, and guests should find what they need in seconds.
 - Mobile first: most guests open the link on their phone from a chat.
-- Sections go from most to least important: Ohjelma (one tap-to-open line per day ke 9.6. – su 13.6.; the wedding day is highlighted and opens to its timeline; last comes an undated "Tuletko aiemmin tai jäätkö pidempään?" line), Matka ja majoitus, Kuka milloin (RSVP), Pukukoodi, Lahjat. The top navigation mirrors this order. It must fit on one line on a 360px phone, so keep labels short and the list at five links or fewer.
+- **Link, menu and heading always match** (Lasse's rule): the menu label, the section's `<h2>` and its `#id` are the same words (id = lowercase, ä→a, ö→o, spaces→hyphens, e.g. "Matka ja majoitus" → `#matka-ja-majoitus`). Renaming a section means changing all three, and keeping the old `#id` working via the redirect list in `app.js`. `deploy.yml` fails the publish if they differ.
+- Sections go from most to least important: Ohjelma (one tap-to-open line per day ke 9.6. – su 13.6.; the wedding day is highlighted and opens to its timeline; last comes an undated "Tuletko aiemmin tai jäätkö pidempään?" line), Matka ja majoitus, Vieraat (who's there when + RSVP), Pukukoodi, Lahjat. The top navigation mirrors this order. It must fit on one line on a 360px phone, so keep labels short and the list at five links or fewer.
 - Mediterranean, calm and elegant: warm white, sand, olive, Adriatic blue. Serif headings (Cormorant Garamond), clean sans body (Jost).
 - **Never invent facts** such as times, prices, venues, phone numbers or dress code. If something is unknown, leave it out or say "coming soon".
 - Photos: only good, personal or truly beautiful ones. No bland stock photos.
