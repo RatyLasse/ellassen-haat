@@ -56,7 +56,7 @@ function renderChart(guests) {
 
   if (!list.length) {
     chart.style.removeProperty('--days');
-    chart.innerHTML = '<p class="note">Kukaan ei ole vielä jakanut matkapäiviään kaikille vieraille.</p>';
+    chart.innerHTML = '<p class="note invite-note">Kukaan ei ole vielä jakanut matkapäiviään kaikille vieraille.</p>';
     $('#flights').hidden = true;
     return;
   }
