@@ -185,11 +185,13 @@ section > .note { text-align: center; }
 }
 .chart .hd { text-align: center; color: var(--muted); line-height: 1.15; padding: .3rem 0; z-index: 1; }
 .chart .hd b { display: block; font-weight: 500; color: var(--ink); font-size: .85rem; }
-.chart .month { grid-column: 1; color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
+.chart .month { grid-column: 1; position: sticky; left: 0; z-index: 2; align-self: stretch; display: flex; align-items: center; background: var(--bg); color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
 .chart .count { text-align: center; color: var(--olive); font-weight: 500; padding-bottom: .5rem; z-index: 1; }
 .chart .count.zero { color: transparent; }
 .chart .label { grid-column: 1; position: sticky; left: 0; background: var(--bg); padding: .4rem .5rem .4rem 0; z-index: 2;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .88rem; }
+/* While scrolled sideways, cover the page margin to the left of the names too */
+.chart .label, .chart .month { box-shadow: -1.25rem 0 0 var(--bg); }
 .chart .label small { color: var(--muted); }
 .chart .bar { height: 1.15rem; border-radius: 999px; background: var(--sea-light); margin: 0 2px; z-index: 1; }
 .chart .bar.alt { background: #CBD0B8; }
@@ -235,8 +237,8 @@ section > .note { text-align: center; }
 .status { margin: 0; font-size: .95rem; }
 .status.ok { color: var(--olive); }
 .status.err { color: #A3442E; }
-#people-err { flex-basis: 100%; font-size: .9rem; }
-#people.invalid label { border-color: #A3442E; }
+#people-err, #share-err { flex-basis: 100%; font-size: .9rem; }
+#people.invalid label, #share.invalid label { border-color: #A3442E; }
 .status button { font: inherit; color: var(--sea); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 
 /* Dress code */

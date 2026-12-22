@@ -56,7 +56,7 @@ function renderChart(guests) {
 
   if (!list.length) {
     chart.style.removeProperty('--days');
-    chart.innerHTML = '<p class="note">Ei vielä ketään. Ole ensimmäinen!</p>';
+    chart.innerHTML = '<p class="note">Kukaan ei ole vielä jakanut matkapäiviään kaikille vieraille.</p>';
     $('#flights').hidden = true;
     return;
   }
@@ -71,8 +71,12 @@ function renderChart(guests) {
   const idx = (s) => Math.round((toDate(s) - from) / DAY);
   chart.style.setProperty('--days', days);
 
+  // Month label covers the whole range, e.g. "kesäkuu 2027" or "touko–kesäkuu 2027"
+  const first = MONTH[from.getUTCMonth()], last = MONTH[to.getUTCMonth()];
+  const month = (first === last ? first : `${first.replace(/kuu$/, '')}–${last}`) + ` ${to.getUTCFullYear()}`;
+
   let html = `<div class="wed" style="grid-column:${idx(WEDDING) + 2};grid-row:1/${list.length + 3}"></div>`;
-  html += `<div class="month" style="grid-row:1">${MONTH[from.getUTCMonth()]} ${from.getUTCFullYear()}</div>`;
+  html += `<div class="month" style="grid-row:1">${month}</div>`;
   const counts = new Array(days).fill(0);
   for (const g of list) for (let i = idx(g.arrive); i <= idx(g.depart); i++) counts[i] += Number(g.people) || 1;
   for (let i = 0; i < days; i++) {
@@ -88,6 +92,14 @@ function renderChart(guests) {
     html += `<div class="bar${n % 2 ? ' alt' : ''}" style="grid-row:${row};grid-column:${idx(g.arrive) + 2}/${idx(g.depart) + 3}" title="${esc(g.name)}: ${pretty(g.arrive)} – ${pretty(g.depart)}"></div>`;
   });
   chart.innerHTML = html;
+  // Early arrivals can make the chart wider than a phone: start from the wedding week, not from the first arrival.
+  // Only when the range changes, so a refresh doesn't undo the guest's own scrolling.
+  const range = `${+from}-${+to}`;
+  if (chart.dataset.range !== range) {
+    chart.dataset.range = range;
+    const days = chart.querySelectorAll('.hd');
+    chart.parentElement.scrollLeft = days[idx(BASE_FROM) - 1].offsetLeft - days[0].offsetLeft;
+  }
   renderFlights(list);
 }
 
@@ -107,10 +119,12 @@ function renderFlights(list) {
 const form = $('#rsvp');
 const status = (msg, cls = '') => { const el = $('#form-status'); el.className = 'status ' + cls; el.innerHTML = msg; };
 const FIELDS = ['arrive', 'depart', 'flightIn', 'flightOut', 'message'];
+// The diet field is saved as the first line of the message ("Ruokavalio: …"), so the sheet needs no new column.
+const DIET = /^Ruokavalio: (.*)\n*/;
 const syncForm = () => {
   form.classList.toggle('no', form.attending.value === 'no');
   form.classList.toggle('noshare', form.share.value === 'none');
-  form.message.placeholder = form.attending.value === 'no' ? 'Terveisiä meille…' : 'Erityisruokavaliot, kysymykset, terveiset…';
+  form.message.placeholder = form.attending.value === 'no' ? 'Terveisiä meille…' : 'Kysymykset, terveiset…';
 };
 
 function openForm() {
@@ -133,6 +147,14 @@ const checkPeople = () => {
   return !bad;
 };
 form.addEventListener('change', checkPeople);
+// Nothing is preselected for who sees the dates, so each guest makes the choice.
+const checkShare = () => {
+  const bad = form.attending.value === 'yes' && !form.share.value;
+  $('#share').classList.toggle('invalid', bad);
+  $('#share-err').hidden = !bad;
+  return !bad;
+};
+form.addEventListener('change', () => { if (!$('#share-err').hidden) checkShare(); });
 
 function fillForm(me) {
   $('#greeting').textContent = `Hei ${me.name}!`;
@@ -142,7 +164,10 @@ function fillForm(me) {
   $('#people').hidden = invited.length < 2;
   $('#people-list').innerHTML = invited.map((n) =>
     `<label><input type="checkbox" name="coming" value="${esc(n)}"${coming.includes(n) ? ' checked' : ''}> ${esc(n)}</label>`).join('');
-  for (const k of FIELDS) if (me[k]) form[k].value = me[k];
+  for (const k of FIELDS) form[k].value = me[k] || ''; // also empties, so a cleared answer stays cleared
+  const diet = (me.message || '').match(DIET);
+  form.diet.value = diet ? diet[1] : '';
+  if (diet) form.message.value = me.message.replace(DIET, '');
   if (me.share) form.share.value = me.share;
   if (me.attending) {
     form.attending.value = me.attending;
@@ -213,6 +238,10 @@ form.addEventListener('submit', async (e) => {
   const data = Object.fromEntries(fd);
   data.coming = fd.getAll('coming');
   if (!checkPeople()) return $('#people').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (!checkShare()) return $('#share').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const diet = data.diet.trim();
+  delete data.diet;
+  if (data.attending === 'yes' && diet) data.message = `Ruokavalio: ${diet}\n${data.message}`;
   if (data.attending === 'yes' && data.share !== 'none') {
     if (!data.arrive !== !data.depart) return status('Täytä sekä tulo- että lähtöpäivä, tai jätä molemmat tyhjiksi.', 'err');
     if (data.arrive && data.depart < data.arrive) return status('Tarkista päivät: lähtöpäivä ei voi olla ennen tulopäivää.', 'err');

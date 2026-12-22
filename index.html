@@ -9,7 +9,9 @@
   <meta name="theme-color" content="#FBF8F3">
   <meta property="og:title" content="Ella & Lasse · 11.6.2027">
   <meta property="og:description" content="Häät ja yhteistä lomaa Adrianmeren rannalla Trogirissa, Kroatiassa.">
-  <meta property="og:image" content="https://ratylasse.github.io/ellassen-haat/og.png">
+  <meta property="og:image" content="https://ratylasse.github.io/ellassen-haat/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -193,11 +195,12 @@
           <p id="people-err" class="status err" role="status" hidden>Valitse ainakin yksi. Jos kukaan ei pääse, valitse ylhäältä ”Valitettavasti en”.</p>
         </fieldset>
 
-        <fieldset class="choice stack">
+        <fieldset id="share" class="choice stack">
           <legend>Kenelle näytetään matkasi päivät ja lennot?</legend>
           <label><input type="radio" name="share" value="all"> Kaikille vieraille</label>
-          <label><input type="radio" name="share" value="us" checked> Vain Ellalle ja Lasselle</label>
+          <label><input type="radio" name="share" value="us"> Vain Ellalle ja Lasselle</label>
           <label><input type="radio" name="share" value="none"> En kerro vielä</label>
+          <p id="share-err" class="status err" role="status" hidden>Valitse yksi vaihtoehto.</p>
         </fieldset>
 
         <div class="trip">
@@ -219,10 +222,14 @@
             </label>
           </div>
         </div>
+
+        <label>Ruokavaliot ja allergiat <span class="opt">vain me näemme tämän</span>
+          <input name="diet" maxlength="200" placeholder="esim. Anna: kasvis, Mikko: pähkinäallergia">
+        </label>
       </div>
 
       <label>Haluatko kertoa meille jotain? <span class="opt">vain me näemme tämän</span>
-        <textarea name="message" rows="3" maxlength="1000" placeholder="Erityisruokavaliot, kysymykset, terveiset…"></textarea>
+        <textarea name="message" rows="3" maxlength="780" placeholder="Kysymykset, terveiset…"></textarea>
       </label>
 
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
