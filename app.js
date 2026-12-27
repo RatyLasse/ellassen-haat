@@ -172,8 +172,6 @@ $('#clear-dates').addEventListener('click', () => {
   form.arrive.value = form.depart.value = '';
   syncDates();
   status('');
-  const save = form.querySelector('[type=submit]').textContent;
-  $('#dates-status').textContent = `Päivät tyhjennetty. Paina vielä lopuksi ”${save}”.`;
 });
 
 function fillForm(me) {
