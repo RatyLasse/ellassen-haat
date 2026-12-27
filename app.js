@@ -156,6 +156,20 @@ const checkShare = () => {
 };
 form.addEventListener('change', () => { if (!$('#share-err').hidden) checkShare(); });
 
+// "Tyhjennä päivät" shows once a date is filled in. The guest list changes only when the form is saved.
+const syncDates = () => {
+  $('#clear-dates').hidden = !form.arrive.value && !form.depart.value;
+  $('#dates-status').textContent = '';
+};
+for (const el of [form.arrive, form.depart]) for (const ev of ['input', 'change']) el.addEventListener(ev, syncDates);
+$('#clear-dates').addEventListener('click', () => {
+  form.arrive.value = form.depart.value = '';
+  syncDates();
+  status('');
+  const save = form.querySelector('[type=submit]').textContent;
+  $('#dates-status').textContent = `Päivät tyhjennetty. Paina vielä lopuksi ”${save}”.`;
+});
+
 function fillForm(me) {
   $('#greeting').textContent = `Hei ${me.name}!`;
   // Who's coming: one checkbox per invited person (avecs are set by Ella & Lasse), shown only for 2+.
@@ -175,6 +189,7 @@ function fillForm(me) {
     for (const el of [$('#open-form'), ...document.querySelectorAll('[data-open-form]')]) el.textContent = 'Muokkaa ilmoittautumista';
   }
   syncForm();
+  syncDates();
 }
 
 // Phone numbers in the footer: they come from the guest sheet, only for invite-link holders.
@@ -256,6 +271,7 @@ form.addEventListener('submit', async (e) => {
     const out = await res.json();
     if (!out.ok) throw new Error(out.error);
     status('Tallennettu, kiitos! ♡ Voit muuttaa tietoja milloin vain samasta kutsulinkistä.', 'ok');
+    localStorage.removeItem(CACHE); // the old answers must not flash back into the form
     load(true);
   } catch {
     status('Jokin meni vikaan. Yritä uudelleen tai laita meille viestiä.', 'err');

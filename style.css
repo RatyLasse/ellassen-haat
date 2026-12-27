@@ -239,7 +239,7 @@ section > .note { text-align: center; }
   min-height: 2.9rem;
 }
 .form input:focus, .form textarea:focus { outline: 2px solid var(--sea-light); border-color: var(--sea); }
-.form .row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; align-items: end; }
+.form .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; align-items: end; }
 .form .opt { font-weight: 400; color: var(--muted); font-size: .85rem; }
 .choice { border: 0; padding: 0; margin: 0; display: flex; gap: .6rem; flex-wrap: wrap; }
 .choice legend { font-weight: 500; font-size: .95rem; padding: 0; margin-bottom: .4rem; }
@@ -247,11 +247,16 @@ section > .note { text-align: center; }
 .choice input { width: auto; min-height: 0; accent-color: var(--sea); -webkit-appearance: radio; appearance: auto; margin: 0; }
 .choice label:has(input:checked) { border-color: var(--sea); background: #EEF3F5; }
 .if-yes { display: grid; gap: 1.1rem; }
+/* Let the fields shrink with the card on narrow phones instead of spilling over its edge */
+.form, .if-yes, .trip, .form .row label { grid-template-columns: minmax(0, 1fr); }
+.form fieldset { min-width: 0; }
 .form.no .if-yes { display: none; }
 .form.noshare .trip { display: none; }
 .trip { display: grid; gap: 1.1rem; }
 .choice.stack { flex-direction: column; align-items: flex-start; }
 .form .btn { justify-self: start; }
+.btn.small { padding: .5rem 1rem; font-size: .95rem; }
+#dates-status:empty { display: none; }
 .hp { position: absolute; left: -9999px; }
 .status { margin: 0; font-size: .95rem; }
 .status.ok { color: var(--olive); }
