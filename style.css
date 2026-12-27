@@ -257,6 +257,7 @@ section > .note { text-align: center; }
 .form .btn { justify-self: start; }
 .btn.small { padding: .5rem 1rem; font-size: .95rem; }
 #dates-status:empty { display: none; }
+.form input.invalid { border-color: #A3442E; }
 .hp { position: absolute; left: -9999px; }
 .status { margin: 0; font-size: .95rem; }
 .status.ok { color: var(--olive); }

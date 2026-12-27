@@ -159,9 +159,15 @@ form.addEventListener('change', () => { if (!$('#share-err').hidden) checkShare(
 // "Tyhjennä päivät" shows once a date is filled in. The guest list changes only when the form is saved.
 const syncDates = () => {
   $('#clear-dates').hidden = !form.arrive.value && !form.depart.value;
-  $('#dates-status').textContent = '';
+  // The calendar greys out days before the arrival. Some phones still let you pick them, so say it right away too.
+  const { arrive, depart } = form;
+  depart.min = arrive.value > arrive.min ? arrive.value : arrive.min;
+  const bad = /^20/.test(depart.value) && depart.value < arrive.value; // /^20/: not while the year is still being typed
+  depart.classList.toggle('invalid', bad);
+  $('#dates-status').className = bad ? 'status err' : 'status';
+  $('#dates-status').textContent = bad ? 'Lähtöpäivä ei voi olla ennen tulopäivää.' : '';
 };
-for (const el of [form.arrive, form.depart]) for (const ev of ['input', 'change']) el.addEventListener(ev, syncDates);
+for (const el of [form.arrive, form.depart]) for (const ev of ['input', 'change']) el.addEventListener(ev, () => { syncDates(); status(''); });
 $('#clear-dates').addEventListener('click', () => {
   form.arrive.value = form.depart.value = '';
   syncDates();
