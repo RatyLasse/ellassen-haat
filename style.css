@@ -172,6 +172,21 @@ section > .note { text-align: center; }
 .gallery::-webkit-scrollbar { display: none; }
 .gallery img { flex: 0 0 auto; height: 230px; width: auto; border-radius: 10px; scroll-snap-align: center; }
 
+/* Photo viewer on wider screens: click a photo to see it larger (app.js) */
+.gallery img[role="button"] { cursor: zoom-in; }
+.gallery img[role="button"]:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+.viewer { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #14181A; }
+.viewer::backdrop { background: transparent; }
+.viewer[open] { display: grid; place-items: center; }
+.viewer img { width: min(var(--w) * 1px, 100vw - 11rem, (100vh - 5rem) * var(--w) / var(--h)); height: auto; aspect-ratio: var(--w) / var(--h); border-radius: 6px; background-size: cover; }
+.viewer button { position: absolute; width: 3.25rem; height: 3.25rem; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+.viewer button:hover { background: rgba(255, 255, 255, .15); }
+.viewer button:focus-visible { outline: 2px solid #fff; }
+.viewer svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.viewer .close { top: 1rem; right: 1rem; }
+.viewer .prev { left: 1rem; top: calc(50% - 1.625rem); }
+.viewer .next { right: 1rem; top: calc(50% - 1.625rem); }
+
 /* Programme: one line per day, tap to open */
 .days { list-style: none; padding: 0; margin: 0 0 1rem; }
 .days li { border-bottom: 1px solid var(--line); }
@@ -315,9 +330,9 @@ section > .note { text-align: center; }
   .map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); min-height: 18rem; }
   .map iframe { display: block; width: 100%; height: 100%; border: 0; }
   .card.palmezzo .gallery { margin: .75rem 0 1.5rem; }
-  .card .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 9.5rem 9.5rem; overflow: visible; }
-  .card .gallery img { width: 100%; height: 100%; object-fit: cover; }
-  .card .gallery img:first-child { grid-row: span 2; }
+  .card .gallery { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }
+  .card .gallery img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .card .gallery img:first-child { grid-column: 1 / -1; aspect-ratio: 8 / 5; }
 
   /* Guest list and RSVP form */
   .form { max-width: 44rem; margin-left: auto; margin-right: auto; padding: 2rem 2.5rem; }

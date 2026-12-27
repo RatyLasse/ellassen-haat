@@ -323,3 +323,61 @@ load();
   wide.addEventListener('change', sync);
   sync();
 })();
+
+// ---------- Photo viewer: on wider screens a click opens the photo larger ----------
+(function photoViewer() {
+  const photos = [...document.querySelectorAll('.palmezzo .gallery img')];
+  const wide = matchMedia('(min-width: 700px)');
+  const viewer = document.createElement('dialog');
+  viewer.className = 'viewer';
+  viewer.setAttribute('aria-label', 'Kuvia Palmezzosta');
+  const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  viewer.innerHTML = `<img alt="">
+    <button type="button" class="prev" aria-label="Edellinen kuva">${icon('M15 5l-7 7 7 7')}</button>
+    <button type="button" class="next" aria-label="Seuraava kuva">${icon('M9 5l7 7-7 7')}</button>
+    <button type="button" class="close" aria-label="Sulje">${icon('M6 6l12 12M18 6L6 18')}</button>`;
+  document.body.append(viewer);
+
+  let current = 0;
+  function show(i) {
+    current = (i + photos.length) % photos.length;
+    const photo = photos[current];
+    const [w, h] = (photo.dataset.size || `${photo.getAttribute('width')}x${photo.getAttribute('height')}`).split('x');
+    const img = new Image();
+    img.alt = photo.alt;
+    img.style.setProperty('--w', w);
+    img.style.setProperty('--h', h);
+    img.style.backgroundImage = `url("${photo.src}")`; // the small photo shows until the large one has loaded
+    img.src = photo.dataset.large || photo.src;
+    viewer.querySelector('img').replaceWith(img);
+  }
+  const open = (i) => { show(i); viewer.showModal(); };
+
+  photos.forEach((photo, i) => {
+    photo.addEventListener('click', () => { if (wide.matches) open(i); });
+    photo.addEventListener('keydown', (e) => {
+      if (wide.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(i); }
+    });
+  });
+  viewer.addEventListener('click', (e) => {
+    if (e.target.closest('.prev')) show(current - 1);
+    else if (e.target.closest('.next')) show(current + 1);
+    else if (!e.target.closest('img')) viewer.close();
+  });
+  viewer.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+  viewer.addEventListener('wheel', (e) => e.preventDefault(), { passive: false }); // keep the page still behind it
+
+  // Phones swipe through the photos instead, so there they are plain images
+  function update() {
+    for (const photo of photos) {
+      if (wide.matches) { photo.setAttribute('role', 'button'); photo.tabIndex = 0; }
+      else { photo.removeAttribute('role'); photo.removeAttribute('tabindex'); }
+    }
+    if (!wide.matches && viewer.open) viewer.close();
+  }
+  wide.addEventListener('change', update);
+  update();
+})();
