@@ -35,16 +35,26 @@ Always write the couple as **Ella & Lasse** (Ella first).
 - Less is more. Every word and section must earn its place, and guests should find what they need in seconds.
 - Mobile first: most guests open the link on their phone from a chat.
 - **Link, menu and heading always match** (Lasse's rule): the menu label, the section's `<h2>` and its `#id` are the same words (id = lowercase, ä→a, ö→o, spaces→hyphens, e.g. "Matka ja majoitus" → `#matka-ja-majoitus`). Renaming a section means changing all three, and keeping the old `#id` working via the redirect list in `app.js`. `deploy.yml` fails the publish if they differ.
-- Sections go from most to least important: Ohjelma (one tap-to-open line per day ke 9.6. – su 13.6.; the wedding day is highlighted and starts open, showing its timeline; last comes an undated "Tuletko aiemmin tai jäätkö pidempään?" line), Matka ja majoitus, Vieraat (who's there when + RSVP), Pukukoodi, Lahjat. The top navigation mirrors this order. It must fit on one line on a 360px phone, so keep labels short and the list at five links or fewer.
+- Sections go from most to least important: Ohjelma (one tap-to-open line per day ke 9.6. – su 13.6.; the wedding day is highlighted and starts open, showing its timeline; the other days are drafts for now, see below; last comes an undated "Tuletko aiemmin tai jäätkö pidempään?" line), Matka ja majoitus, Vieraat (who's there when + RSVP), Pukukoodi, Lahjat. The top navigation mirrors this order. It must fit on one line on a 360px phone, so keep labels short and the list at five links or fewer.
 - Mediterranean, calm and elegant: warm white, sand, olive, Adriatic blue. Serif headings (Cormorant Garamond), clean sans body (Jost).
 - **Never invent facts** such as times, prices, venues, phone numbers or dress code. If something is unknown, leave it out or say "coming soon".
 - Photos: only good, personal or truly beautiful ones. No bland stock photos.
+
+## Drafts only Ella & Lasse see
+
+Undecided content stays on the page but shows only with their own invite link (the invitation whose name includes both "Ella" and "Lasse"; `isCouple` in `app.js`).
+
+- `class="couple-only"`: only they see it. `class="guests-only"`: everyone else sees it. `class="only-us"`: the dashed note reminding them that a part is not public yet.
+- Hidden now: all programme days except the wedding day, and the whole dress code. Keep new edits to these hidden until they ask to publish.
+- To publish: remove `couple-only` from that part, and delete its `guests-only` text and `only-us` note.
+- This hides, it does not protect: the text is still in the public page code and repo. Never put anything secret there.
 
 ## Facts (confirmed)
 
 - Friday 11 June 2027, Trogir, Croatia.
 - Home base: Palmezzo (Palmezzo Beachfront Suites), Kralja Tomislava 92, 21220 Trogir. Both apartments, Wed 9 – Sun 13 June, sleeps 12. Map: https://maps.app.goo.gl/2ZYWRvJTsxpz3Hwu8
 - Programme (preliminary): 16:00 ceremony at Palmezzo, 18:00 dinner at a restaurant (TBC), 21:00 afterparty at Palmezzo (after 23:00 any further party would move outside the villa; undecided, not on the site).
+- RSVP deadline 31.3.2027 (our proposal, Lasse can change it). It is a line in the Vieraat section, hidden once the guest has answered; the form does not close.
 - About 40 guests. Nearest airport: Split (SPU).
 - No gifts wished: guests travelling to Croatia is the gift.
 - Dress code (Pukukoodi section): my draft "Kesäinen juhlava". Ella will develop it further (colours, inspiration photos, sketches). The section in index.html is a template with comments showing where to add things. Keep its colours in the site palette.
@@ -58,7 +68,7 @@ Always write the couple as **Ella & Lasse** (Ella first).
 
 ## Still open (ask before adding)
 
-Dinner restaurant, exact times, who stays at Palmezzo, prices, airport transfers, final dress code, RSVP deadline, contact details.
+Dinner restaurant, exact times, who stays at Palmezzo, prices, airport transfers, final dress code, contact details.
 
 ## Guest data
 

@@ -341,9 +341,9 @@ section > .note { text-align: center; }
   #pukukoodi { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; align-items: start; max-width: 60rem; margin: 0 auto; }
   #pukukoodi > * { grid-column: 1 / -1; }
   #pukukoodi .lead { max-width: 40rem; }
-  #pukukoodi .swatch-title { grid-column: 1; grid-row: 4; }
-  #pukukoodi .swatches { grid-column: 1; grid-row: 5; }
-  #pukukoodi .tips { grid-column: 2; grid-row: 4 / span 2; margin: 0; max-width: none; }
+  #pukukoodi .swatch-title { grid-column: 1; grid-row: 5; }
+  #pukukoodi .swatches { grid-column: 1; grid-row: 6; }
+  #pukukoodi .tips { grid-column: 2; grid-row: 5 / span 2; margin: 0; max-width: none; }
 
   .gifts p { font-size: 1.7rem; max-width: 40rem; margin-left: auto; margin-right: auto; }
 }
@@ -353,3 +353,11 @@ section > .note { text-align: center; }
 .if-answered { display: none; }
 .answered .if-answered { display: inline; }
 .answered .if-new { display: none; }
+
+/* Drafts only Ella & Lasse see (their own invite link sets .couple on <html>) */
+html:not(.couple) .couple-only, .couple .guests-only { display: none !important; }
+.only-us { max-width: 30rem; margin: .75rem auto 1.5rem; padding: .75rem 1rem; border: 1px dashed var(--sea); border-radius: var(--radius); color: var(--sea); font-size: .95rem; text-align: center; text-wrap: balance; }
+@media (min-width: 1000px) { html:not(.couple) .days { display: block; max-width: 30rem; margin: 0 auto; } }
+
+.deadline { text-align: center; margin: 2rem 0 0; }
+#vieraat > .deadline + .btn { margin-top: 1rem; }

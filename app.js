@@ -174,7 +174,13 @@ $('#clear-dates').addEventListener('click', () => {
   status('');
 });
 
+// Ella & Lasse's own invitation (both names on it) also shows the drafts: elements with class="couple-only".
+const isCouple = (me) => /\bElla\b/.test(me.name) && /\bLasse\b/.test(me.name);
+const root = document.documentElement.classList;
+
 function fillForm(me) {
+  root.toggle('couple', isCouple(me));
+  root.toggle('answered', !!me.attending);
   $('#greeting').textContent = `Hei ${me.name}!`;
   // Who's coming: one checkbox per invited person (avecs are set by Ella & Lasse), shown only for 2+.
   const invited = me.invited || [me.name];
@@ -213,6 +219,7 @@ function renderContacts(list) {
 
 // Without an invite link there's nothing to fill in: show a short note instead.
 function noInvite(msg) {
+  root.remove('couple', 'answered');
   $('#open-form').hidden = true;
   $('#chart').innerHTML = `<p class="note invite-note">${msg}</p>`;
 }
@@ -231,7 +238,10 @@ async function load(afterSave) {
     fillForm(cached.me);
     renderChart(cached.guests || []);
     renderContacts(cached.contacts);
-  } else cached = null;
+  } else {
+    cached = null;
+    root.remove('couple', 'answered'); // a different invite link was opened on this device
+  }
   try {
     const res = await fetch(`${API_URL}?k=${encodeURIComponent(code)}`);
     const data = await res.json();

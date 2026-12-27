@@ -36,6 +36,8 @@
     try {
       var d = JSON.parse(localStorage.getItem('ellassen-haat.data'));
       if (d && d.me && d.me.attending && d.k === localStorage.getItem('ellassen-haat.k')) document.documentElement.classList.add('answered');
+      // Ella & Lasse's own invitation: show the drafts too (same check as isCouple in app.js)
+      if (d && d.me && d.k === localStorage.getItem('ellassen-haat.k') && /\bElla\b/.test(d.me.name) && /\bLasse\b/.test(d.me.name)) document.documentElement.classList.add('couple');
     } catch (e) {}
   </script>
 </head>
@@ -79,16 +81,20 @@
   <section id="ohjelma">
     <h2>Ohjelma</h2>
 
-    <p class="sub">Häät ovat perjantaina. Muiden päivien menoihin voit hypätä mukaan, jos huvittaa.</p>
+    <!-- DRAFTS: class="couple-only" shows only with Ella & Lasse's own invite link, class="guests-only" shows to everyone else.
+         To publish a draft: remove its couple-only class, and delete the guests-only text and the only-us note. -->
+    <p class="only-us couple-only">Muut päivät näkyvät vain teille kahdelle. Vieraat näkevät hääpäivän ja tiedon, että muuta ohjelmaa on tulossa.</p>
+    <p class="sub guests-only">Häät ovat perjantaina. Muillekin päiville on tulossa ohjelmaa, ja kerromme siitä myöhemmin.</p>
+    <p class="sub couple-only">Häät ovat perjantaina. Muiden päivien menoihin voit hypätä mukaan, jos huvittaa.</p>
     <!-- One <li> per day, details open on tap. The wedding day has class="wedding". The last item has ↔ instead of a date (before and after). -->
     <ol class="days">
-      <li>
+      <li class="couple-only">
         <details>
           <summary><span class="date">ke<b>9.6.</b></span><span class="title">Tervetuloa Trogiriin</span></summary>
           <p>Kun kaikki ovat asettuneet, lähdetään illalla kävelylle vanhaankaupunkiin. Se on pieni, kapeiden kivikujien täyttämä saari, joka kuuluu Unescon maailmanperintöluetteloon. Matkan varrella nähdään Pyhän Laurentiuksen katedraali ja Kamerlengon linnoitus, ja lopuksi istahdetaan rantabulevardin kahviloihin.</p>
         </details>
       </li>
-      <li>
+      <li class="couple-only">
         <details>
           <summary><span class="date">to<b>10.6.</b></span><span class="title">Vapaapäivä</span></summary>
           <p>Me valmistelemme häitä, joten yhteistä ohjelmaa ei ole. Nauti Trogirista omaan tahtiin.</p>
@@ -105,14 +111,14 @@
           <p class="note">Aikataulu voi vielä tarkentua.</p>
         </details>
       </li>
-      <li>
+      <li class="couple-only">
         <details>
           <summary><span class="date">la<b>12.6.</b></span><span class="title">Brunssi ja rantapäivä</span></summary>
           <p><strong>Klo 12.00 nyyttäribrunssi Palmezzolla.</strong> Jokainen tuo jotain pientä yhteiseen pöytään.</p>
           <p>Brunssin jälkeen suunnataan rannalle. Čiovon saarelle pääsee Trogirista sillan yli. Okrug Gornjin pitkällä rannalla on rantabaareja ja tilaa isommallekin porukalle, ja hiljaisempia poukamia löytyy saaren eteläpuolelta.</p>
         </details>
       </li>
-      <li>
+      <li class="couple-only">
         <details>
           <summary><span class="date">su<b>13.6.</b></span><span class="title">Päiväretki Splitiin</span></summary>
           <p>Lähdetään noin tunnin kestävällä lautalla Splitiin. Perillä kierretään Diocletianuksen palatsin kujat sekä syödään lounasta. Halukkaat voivat vielä kiivetä Marjanin kukkulalle ihailemaan maisemia.</p>
@@ -120,7 +126,7 @@
           <p><a class="link" href="https://www.buraline.com/" target="_blank" rel="noopener">Lautan aikataulut ja hinnat&nbsp;↗</a></p>
         </details>
       </li>
-      <li class="extra">
+      <li class="extra couple-only">
         <details>
           <summary><span class="date" aria-hidden="true"><b>↔</b></span><span class="title">Tuletko aiemmin tai jäätkö pidempään?</span></summary>
           <p><strong>Krkan kansallispuisto</strong> on tunnin ajomatkan päässä. Skradinski bukin putouksia kiertää parin kilometrin pitkospuureitti. Ylävirralla Roški slapilla on rauhallisempaa, ja siellä saa uida merkityillä alueilla. Liput kannattaa ostaa netistä etukäteen.</p>
@@ -179,6 +185,7 @@
       <div id="flight-list"></div>
     </details>
 
+    <p class="deadline if-new">Ilmoittauduthan viimeistään <strong>31.3.2027</strong>.</p>
     <button class="btn" id="open-form" type="button"><span class="if-new">Ilmoittaudu</span><span class="if-answered">Muokkaa ilmoittautumista</span></button>
 
     <form id="rsvp" class="form" hidden novalidate>
@@ -252,11 +259,14 @@
          commented-out gallery at the end of this section -->
   <section id="pukukoodi">
     <h2>Pukukoodi</h2>
-    <p class="sub">Kesäinen juhlava</p>
-    <p class="lead">Juhlitaan meren rannalla lämpimässä kesäillassa. Pukeudu juhlavasti mutta mukavasti: kevyitä kankaita, kesäisiä mekkoja ja pellavaa.</p>
+    <!-- Draft, shown only to Ella & Lasse for now (see the note in Ohjelma) -->
+    <p class="sub guests-only">Kerromme pukukoodista myöhemmin.</p>
+    <p class="only-us couple-only">Pukukoodi näkyy vain teille kahdelle. Vieraille lukee, että siitä kerrotaan myöhemmin.</p>
+    <p class="sub couple-only">Kesäinen juhlava</p>
+    <p class="lead couple-only">Juhlitaan meren rannalla lämpimässä kesäillassa. Pukeudu juhlavasti mutta mukavasti: kevyitä kankaita, kesäisiä mekkoja ja pellavaa.</p>
 
-    <p class="swatch-title">Värit, joista pidämme</p>
-    <ul class="swatches">
+    <p class="swatch-title couple-only">Värit, joista pidämme</p>
+    <ul class="swatches couple-only">
       <li style="--c:#E9C9A0">Hiekka</li>
       <li style="--c:#CBD0B8">Salvia</li>
       <li style="--c:#6B7250">Oliivi</li>
@@ -264,14 +274,14 @@
       <li style="--c:#2E5E7E">Adrianmeri</li>
     </ul>
 
-    <ul class="tips">
+    <ul class="tips couple-only">
       <li>Mukavat kengät: juhlimme kivetyksellä ja nurmikolla, joten korkeat piikkikorot eivät ole paras valinta.</li>
       <li>Ohut neule tai huivi iltaa varten. Meren rannalla voi tuulla.</li>
       <li>Valkoinen jätetään morsiamelle.</li>
     </ul>
     <!-- Inspiration gallery (uncomment and add photos):
     <div class="gallery"><img src="images/dresscode/1.jpg" alt=""></div> -->
-    <p class="note">Tarkennamme pukukoodia vielä.</p>
+    <p class="note couple-only">Tarkennamme pukukoodia vielä.</p>
   </section>
 
   <!-- ============ LAHJAT ============ -->
