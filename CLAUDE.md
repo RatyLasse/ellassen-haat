@@ -44,7 +44,7 @@ Always write the couple as **Ella & Lasse** (Ella first).
 
 - Friday 11 June 2027, Trogir, Croatia.
 - Home base: Palmezzo (Palmezzo Beachfront Suites), Kralja Tomislava 92, 21220 Trogir. Both apartments, Wed 9 – Sun 13 June, sleeps 12. Map: https://maps.app.goo.gl/2ZYWRvJTsxpz3Hwu8
-- Programme (preliminary): 16:00 ceremony at Palmezzo, 18:00 dinner at a restaurant (TBC), 23:00–03:00 afterparty at Palmezzo.
+- Programme (preliminary): 16:00 ceremony at Palmezzo, 18:00 dinner at a restaurant (TBC), 21:00 afterparty at Palmezzo (after 23:00 any further party would move outside the villa; undecided, not on the site).
 - About 40 guests. Nearest airport: Split (SPU).
 - No gifts wished: guests travelling to Croatia is the gift.
 - Dress code (Pukukoodi section): my draft "Kesäinen juhlava". Ella will develop it further (colours, inspiration photos, sketches). The section in index.html is a template with comments showing where to add things. Keep its colours in the site palette.
