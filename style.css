@@ -272,7 +272,6 @@ section > .note { text-align: center; }
 .form, .if-yes, .trip, .form .row label { grid-template-columns: minmax(0, 1fr); }
 .form fieldset { min-width: 0; }
 .form.no .if-yes { display: none; }
-.form.noshare .trip { display: none; }
 .trip { display: grid; gap: 1.1rem; }
 .choice.stack { flex-direction: column; align-items: flex-start; }
 .form .btn { justify-self: start; }

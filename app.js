@@ -123,7 +123,6 @@ const FIELDS = ['arrive', 'depart', 'flightIn', 'flightOut', 'message'];
 const DIET = /^Ruokavalio: (.*)\n*/;
 const syncForm = () => {
   form.classList.toggle('no', form.attending.value === 'no');
-  form.classList.toggle('noshare', form.share.value === 'none');
   form.message.placeholder = form.attending.value === 'no' ? 'Terveisiä meille…' : 'Kysymykset, terveiset…';
 };
 
@@ -280,7 +279,7 @@ function fillForm(me) {
   const diet = (me.message || '').match(DIET);
   form.diet.value = diet ? diet[1] : '';
   if (diet) form.message.value = me.message.replace(DIET, '');
-  if (me.share) form.share.value = me.share;
+  if (me.share) form.share.value = me.share; // the old answer "none" (option removed 28.12.2026) ticks nothing, so the guest picks again
   if (me.attending) {
     form.attending.value = me.attending;
     form.querySelector('[type=submit]').textContent = 'Päivitä';
@@ -368,7 +367,7 @@ form.addEventListener('submit', async (e) => {
   const diet = data.diet.trim();
   delete data.diet;
   if (data.attending === 'yes' && diet) data.message = `Ruokavalio: ${diet}\n${data.message}`;
-  if (data.attending === 'yes' && data.share !== 'none') {
+  if (data.attending === 'yes') {
     if (!data.arrive !== !data.depart) return status('Täytä sekä tulo- että lähtöpäivä, tai jätä molemmat tyhjiksi.', 'err');
     if (data.arrive && data.depart < data.arrive) return status('Tarkista päivät: lähtöpäivä ei voi olla ennen tulopäivää.', 'err');
   }
