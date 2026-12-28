@@ -232,8 +232,8 @@ section > .note { text-align: center; }
 /* While scrolled sideways, cover the page margin to the left of the names too */
 .chart .label, .chart .month { box-shadow: -1.25rem 0 0 var(--bg); }
 .chart .label small { color: var(--muted); }
-.chart .bar { height: 1.15rem; border-radius: 999px; background: var(--sea); margin: 0 2px; z-index: 1; }
-.chart .bar.alt { background: var(--sea-light); }
+.chart .bar { height: 1.15rem; border-radius: 999px; background: var(--olive); margin: 0 2px; z-index: 1; }
+.chart .bar.alt { background: var(--sage); }
 .chart .wed { background: var(--greige); border-radius: 8px; z-index: 0; align-self: stretch; }
 
 .flights { margin: 1.25rem 0 0; }
