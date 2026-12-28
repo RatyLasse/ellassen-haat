@@ -268,9 +268,11 @@ const root = document.documentElement.classList;
 function fillForm(me) {
   root.toggle('couple', isCouple(me));
   root.toggle('answered', !!me.attending);
-  $('#greeting').textContent = `Tervetuloa häihimme ${me.name}!`;
   // Who's coming: one checkbox per invited person (avecs are set by Ella & Lasse), shown only for 2+.
   const invited = me.invited || [me.name];
+  // "Risto", "Risto ja Kaija", "Risto, Kaija ja Ville"
+  const names = invited.length < 2 ? me.name.replace(/ & /g, ' ja ') : invited.slice(0, -1).join(', ') + ' ja ' + invited[invited.length - 1];
+  $('#greeting').textContent = `Tervetuloa viettämään häitämme ${names}!`;
   // Nobody is ticked until the guest does it, so an avec isn't announced by accident. Earlier answers come back as saved.
   const coming = me.attending === 'yes' ? me.coming || invited : invited.length < 2 ? invited : [];
   $('#people').hidden = invited.length < 2;
