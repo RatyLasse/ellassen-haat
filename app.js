@@ -198,7 +198,8 @@ $('#clear-dates').addEventListener('click', () => {
 
 // ---------- Calendar for the arrival and departure dates ----------
 // Our own instead of the phone's built-in one, because that can't highlight the wedding day.
-// Both dates are picked in the same window: after the arrival it moves on to the departure, after that it closes.
+// Both dates are picked in the same window: it moves on to the date that is still missing, and closes once both are
+// there. So correcting one date never leads to changing the other by accident.
 (function calendar() {
   const iso = (d) => d.toISOString().slice(0, 10);
   const cal = document.createElement('dialog');
@@ -231,7 +232,8 @@ $('#clear-dates').addEventListener('click', () => {
       <div class="cal-head">${nav(-1, 'Edellinen kuukausi', 'M15 5l-7 7 7 7', month <= input.min.slice(0, 7))}
       <strong aria-live="polite">${MONTH[m]} ${y}</strong>
       ${nav(1, 'Seuraava kuukausi', 'M9 5l7 7-7 7', month >= input.max.slice(0, 7))}</div>
-      <div class="cal-days">${[1, 2, 3, 4, 5, 6, 0].map((n) => `<span aria-hidden="true">${WEEKDAY[n]}</span>`).join('')}${days}</div>`;
+      <div class="cal-days">${[1, 2, 3, 4, 5, 6, 0].map((n) => `<span aria-hidden="true">${WEEKDAY[n]}</span>`).join('')}${days}</div>
+      <button type="button" class="cal-clear"${from || to ? '' : ' disabled'}>Tyhjennä päivät</button>`;
   }
   const focusDay = (s) => cal.querySelector(`[data-day="${s}"]`)?.focus();
 
@@ -255,6 +257,11 @@ $('#clear-dates').addEventListener('click', () => {
     if (!btn) return;
     clearTimeout(closing);
     if (btn.matches('.cal-close')) return cal.close();
+    if (btn.matches('.cal-clear')) {
+      $('#clear-dates').click();
+      choose('arrive');
+      return cal.querySelector('[aria-pressed="true"]').focus();
+    }
     if (btn.dataset.field) {
       choose(btn.dataset.field);
       return cal.querySelector('[aria-pressed="true"]').focus();
@@ -270,13 +277,11 @@ $('#clear-dates').addEventListener('click', () => {
     input.value = day;
     if (input === form.arrive && form.depart.value < day) form.depart.value = ''; // moved past the old departure
     input.dispatchEvent(new Event('change', { bubbles: true }));
-    if (input === form.arrive) {
-      input = form.depart;
-      render();
-      return focusDay(day);
-    }
+    const other = input === form.arrive ? form.depart : form.arrive;
+    if (!other.value) input = other;
     render();
     focusDay(day);
+    if (!other.value) return;
     closing = setTimeout(() => cal.close(), 700); // stays open for a moment, so the guest sees the painted days
   });
   cal.addEventListener('keydown', (e) => {

@@ -303,6 +303,8 @@ section > .note { text-align: center; }
 .cal-head svg, .cal-close svg { width: 1.4rem; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px 0; text-align: center; }
 .cal-days span { font-size: .8rem; color: var(--muted); }
+/* Same outlined pill as "Tyhjennä päivät" in the form */
+.cal .cal-clear { display: block; margin: .5rem auto 0; padding: 0 1rem; min-height: 2.5rem; border: 1px solid currentColor; border-radius: 999px; color: var(--sea); font-size: .95rem; font-weight: 500; }
 .cal .wedding { position: relative; z-index: 0; font-weight: 500; }
 .cal .wedding::before { content: ""; position: absolute; inset: 0; z-index: -1; background: center / 2.65rem no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BFA191' stroke-width='1.1' stroke-linejoin='round'%3E%3Cpath d='M12 21.2C6.5 17 1.8 13.2 1.8 8.3 1.8 5.2 4.2 2.9 7.1 2.9c2 0 3.8 1.1 4.9 2.9 1.1-1.8 2.9-2.9 4.9-2.9 2.9 0 5.3 2.3 5.3 5.4 0 4.9-4.7 8.7-10.2 12.9z'/%3E%3C/svg%3E"); }
 .cal .between { background: #BADDEF80; border-radius: 0; }
