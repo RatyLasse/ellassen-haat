@@ -290,7 +290,12 @@ section > .note { text-align: center; }
 .cal button:focus-visible { outline: 2px solid var(--sea); outline-offset: 1px; position: relative; z-index: 1; }
 .cal-head { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; align-items: center; text-align: center; margin-bottom: .5rem; }
 .cal-head strong { font-weight: 500; }
-.cal-head svg { width: 1.4rem; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.cal-tabs { display: grid; grid-template-columns: 1fr 1fr 2.75rem; gap: .4rem; margin-bottom: .5rem; }
+.cal-tabs [data-field] { border: 1px solid var(--line); padding: .4rem .65rem; text-align: left; font-size: .85rem; line-height: 1.35; white-space: nowrap; }
+.cal-tabs [aria-pressed="true"] { border-color: var(--sea); background: #EDF3F8; }
+.cal-tabs span { display: block; font-size: 1rem; font-weight: 500; }
+.cal-tabs [aria-pressed="false"] span { font-weight: 400; }
+.cal-head svg, .cal-close svg { width: 1.4rem; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px 0; text-align: center; }
 .cal-days span { font-size: .8rem; color: var(--muted); }
 .cal .wedding { position: relative; z-index: 0; font-weight: 500; }

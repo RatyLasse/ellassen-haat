@@ -173,7 +173,7 @@ form.addEventListener('change', () => { if (!$('#share-err').hidden) checkShare(
 // "Tyhjennä päivät" shows once a date is filled in. The guest list changes only when the form is saved.
 const syncDates = () => {
   $('#clear-dates').hidden = !form.arrive.value && !form.depart.value;
-  // The calendar greys out days before the arrival, but the arrival can still be moved past the departure: say it right away.
+  // The calendar keeps these in order; this catches dates typed straight into the sheet.
   const { arrive, depart } = form;
   for (const el of [arrive, depart]) {
     const btn = $(`#${el.name}-date`);
@@ -195,10 +195,12 @@ $('#clear-dates').addEventListener('click', () => {
 
 // ---------- Calendar for the arrival and departure dates ----------
 // Our own instead of the phone's built-in one, because that can't highlight the wedding day.
+// Both dates are picked in the same window: after the arrival it moves on to the departure, after that it closes.
 (function calendar() {
   const iso = (d) => d.toISOString().slice(0, 10);
   const cal = document.createElement('dialog');
   cal.className = 'cal';
+  cal.setAttribute('aria-label', 'Matkan päivät');
   document.body.append(cal);
   let input, month; // the field being filled, and the visible month as "2027-06"
   let closing;
@@ -220,28 +222,40 @@ $('#clear-dates').addEventListener('click', () => {
     }
     const nav = (step, label, path, off) =>
       `<button type="button" data-step="${step}" aria-label="${label}"${off ? ' disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></button>`;
-    cal.innerHTML = `<div class="cal-head">${nav(-1, 'Edellinen kuukausi', 'M15 5l-7 7 7 7', month <= input.min.slice(0, 7))}
+    const tab = (el, label) => `<button type="button" data-field="${el.name}" aria-pressed="${el === input}">${label}<span>${el.value ? pretty(el.value) : 'Valitse päivä'}</span></button>`;
+    cal.innerHTML = `<div class="cal-tabs">${tab(form.arrive, 'Tulopäivä')}${tab(form.depart, 'Lähtöpäivä')}
+      <button type="button" class="cal-close" aria-label="Sulje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="cal-head">${nav(-1, 'Edellinen kuukausi', 'M15 5l-7 7 7 7', month <= input.min.slice(0, 7))}
       <strong aria-live="polite">${MONTH[m]} ${y}</strong>
       ${nav(1, 'Seuraava kuukausi', 'M9 5l7 7-7 7', month >= input.max.slice(0, 7))}</div>
       <div class="cal-days">${[1, 2, 3, 4, 5, 6, 0].map((n) => `<span aria-hidden="true">${WEEKDAY[n]}</span>`).join('')}${days}</div>`;
   }
   const focusDay = (s) => cal.querySelector(`[data-day="${s}"]`)?.focus();
 
-  form.querySelectorAll('.date').forEach((btn) => btn.addEventListener('click', () => {
-    input = form[btn.dataset.for];
-    cal.setAttribute('aria-label', $(`#${input.name}-label`).textContent);
-    // Opens at the chosen day, or at the wedding month
+  function choose(name) {
+    input = form[name];
+    // Shows the chosen day, or the wedding month
     const start = input.value || form.arrive.value || form.depart.value || WEDDING;
     month = (start < input.min ? input.min : start > input.max ? input.max : start).slice(0, 7);
     render();
+  }
+  form.querySelectorAll('.date').forEach((btn) => btn.addEventListener('click', () => {
+    choose(btn.dataset.for);
     cal.showModal();
     if (input.value) focusDay(input.value);
+    else cal.querySelector('[aria-pressed="true"]').focus();
   }));
 
   cal.addEventListener('click', (e) => {
     if (e.target === cal) return cal.close(); // tapped outside
     const btn = e.target.closest('button');
     if (!btn) return;
+    clearTimeout(closing);
+    if (btn.matches('.cal-close')) return cal.close();
+    if (btn.dataset.field) {
+      choose(btn.dataset.field);
+      return cal.querySelector('[aria-pressed="true"]').focus();
+    }
     if (btn.dataset.step) {
       month = iso(new Date(Date.UTC(+month.slice(0, 4), +month.slice(5) - 1 + +btn.dataset.step, 1))).slice(0, 7);
       render();
@@ -249,13 +263,18 @@ $('#clear-dates').addEventListener('click', () => {
       (same.disabled ? cal.querySelector('[data-step]:not(:disabled)') : same).focus();
       return;
     }
-    input.value = btn.dataset.day;
+    const day = btn.dataset.day;
+    input.value = day;
+    if (input === form.arrive && form.depart.value < day) form.depart.value = ''; // moved past the old departure
     input.dispatchEvent(new Event('change', { bubbles: true }));
+    if (input === form.arrive) {
+      input = form.depart;
+      render();
+      return focusDay(day);
+    }
     render();
-    focusDay(input.value);
-    // Stays open for a moment, so the guest sees the painted days
-    clearTimeout(closing);
-    closing = setTimeout(() => cal.close(), form.arrive.value && form.depart.value ? 700 : 250);
+    focusDay(day);
+    closing = setTimeout(() => cal.close(), 700); // stays open for a moment, so the guest sees the painted days
   });
   cal.addEventListener('keydown', (e) => {
     const move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
