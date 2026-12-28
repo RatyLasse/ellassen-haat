@@ -159,20 +159,93 @@ form.addEventListener('change', () => { if (!$('#share-err').hidden) checkShare(
 // "Tyhjennä päivät" shows once a date is filled in. The guest list changes only when the form is saved.
 const syncDates = () => {
   $('#clear-dates').hidden = !form.arrive.value && !form.depart.value;
-  // The calendar greys out days before the arrival. Some phones still let you pick them, so say it right away too.
+  // The calendar greys out days before the arrival, but the arrival can still be moved past the departure: say it right away.
   const { arrive, depart } = form;
+  for (const el of [arrive, depart]) {
+    const btn = $(`#${el.name}-date`);
+    btn.textContent = el.value ? pretty(el.value) + el.value.slice(0, 4) : 'Valitse päivä';
+    btn.classList.toggle('empty', !el.value);
+  }
   depart.min = arrive.value > arrive.min ? arrive.value : arrive.min;
-  const bad = /^20/.test(depart.value) && depart.value < arrive.value; // /^20/: not while the year is still being typed
+  const bad = !!depart.value && depart.value < arrive.value;
   depart.classList.toggle('invalid', bad);
   $('#dates-status').className = bad ? 'status err' : 'status';
   $('#dates-status').textContent = bad ? 'Lähtöpäivä ei voi olla ennen tulopäivää.' : '';
 };
-for (const el of [form.arrive, form.depart]) for (const ev of ['input', 'change']) el.addEventListener(ev, () => { syncDates(); status(''); });
+for (const el of [form.arrive, form.depart]) el.addEventListener('change', () => { syncDates(); status(''); });
 $('#clear-dates').addEventListener('click', () => {
   form.arrive.value = form.depart.value = '';
   syncDates();
   status('');
 });
+
+// ---------- Calendar for the arrival and departure dates ----------
+// Our own instead of the phone's built-in one, because that can't highlight the wedding day.
+(function calendar() {
+  const iso = (d) => d.toISOString().slice(0, 10);
+  const cal = document.createElement('dialog');
+  cal.className = 'cal';
+  document.body.append(cal);
+  let input, month; // the field being filled, and the visible month as "2027-06"
+
+  function render() {
+    const first = toDate(month + '-01');
+    const y = first.getUTCFullYear(), m = first.getUTCMonth();
+    const picked = [form.arrive.value, form.depart.value];
+    let days = '';
+    for (let d = first; d.getUTCMonth() === m; d = addDays(d, 1)) {
+      const s = iso(d);
+      const cls = [s === WEDDING && 'wedding', picked.includes(s) && 'picked'].filter(Boolean).join(' ');
+      days += `<button type="button" data-day="${s}" class="${cls}"${s < input.min || s > input.max ? ' disabled' : ''}`
+        + ` aria-label="${pretty(s)}${s === WEDDING ? ' hääpäivä' : ''}"${s === input.value ? ' aria-current="date"' : ''}`
+        + `${d === first ? ` style="grid-column:${(d.getUTCDay() + 6) % 7 + 1}"` : ''}>${d.getUTCDate()}</button>`;
+    }
+    const nav = (step, label, path, off) =>
+      `<button type="button" data-step="${step}" aria-label="${label}"${off ? ' disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></button>`;
+    cal.innerHTML = `<div class="cal-head">${nav(-1, 'Edellinen kuukausi', 'M15 5l-7 7 7 7', month <= input.min.slice(0, 7))}
+      <strong aria-live="polite">${MONTH[m]} ${y}</strong>
+      ${nav(1, 'Seuraava kuukausi', 'M9 5l7 7-7 7', month >= input.max.slice(0, 7))}</div>
+      <div class="cal-days">${[1, 2, 3, 4, 5, 6, 0].map((n) => `<span aria-hidden="true">${WEEKDAY[n]}</span>`).join('')}${days}</div>`;
+  }
+  const focusDay = (s) => cal.querySelector(`[data-day="${s}"]`)?.focus();
+
+  form.querySelectorAll('.date').forEach((btn) => btn.addEventListener('click', () => {
+    input = form[btn.dataset.for];
+    cal.setAttribute('aria-label', $(`#${input.name}-label`).textContent);
+    // Opens at the chosen day, or at the wedding month
+    const start = input.value || form.arrive.value || form.depart.value || WEDDING;
+    month = (start < input.min ? input.min : start > input.max ? input.max : start).slice(0, 7);
+    render();
+    cal.showModal();
+    if (input.value) focusDay(input.value);
+  }));
+
+  cal.addEventListener('click', (e) => {
+    if (e.target === cal) return cal.close(); // tapped outside
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.dataset.step) {
+      month = iso(new Date(Date.UTC(+month.slice(0, 4), +month.slice(5) - 1 + +btn.dataset.step, 1))).slice(0, 7);
+      render();
+      const same = cal.querySelector(`[data-step="${btn.dataset.step}"]`);
+      (same.disabled ? cal.querySelector('[data-step]:not(:disabled)') : same).focus();
+      return;
+    }
+    input.value = btn.dataset.day;
+    cal.close();
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  cal.addEventListener('keydown', (e) => {
+    const move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    const from = document.activeElement.dataset.day;
+    if (!move || !from) return;
+    e.preventDefault();
+    const to = iso(addDays(toDate(from), move));
+    if (to < input.min || to > input.max) return;
+    if (to.slice(0, 7) !== month) { month = to.slice(0, 7); render(); }
+    focusDay(to);
+  });
+})();
 
 // Ella & Lasse's own invitation (both names on it) also shows the drafts: elements with class="couple-only".
 const isCouple = (me) => /\bElla\b/.test(me.name) && /\bLasse\b/.test(me.name);

@@ -278,7 +278,25 @@ section > .note { text-align: center; }
 .form .btn { justify-self: start; }
 .btn.small { padding: .5rem 1rem; font-size: .95rem; }
 #dates-status:empty { display: none; }
-.form input.invalid { border-color: #A3442E; }
+.form input.invalid, .form input.invalid + .date { border-color: #A3442E; }
+.form .date { font: 400 1rem var(--sans); color: var(--ink); text-align: left; width: 100%; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); min-height: 2.9rem; cursor: pointer; }
+.form .date.empty { color: #6A645B; }
+.form .date:focus-visible { outline: 2px solid var(--sea-light); border-color: var(--sea); }
+
+/* Calendar for the travel dates: the wedding day has the same sand-beige as in the programme and the guest chart */
+.cal { width: min(22rem, calc(100vw - 2rem)); padding: 1rem; border: 0; border-radius: var(--radius); background: #fff; color: var(--ink); }
+.cal::backdrop { background: rgba(43,42,39,.45); }
+.cal button { font: inherit; border: 0; background: none; color: inherit; padding: 0; min-height: 2.75rem; border-radius: 10px; cursor: pointer; }
+.cal button:disabled { color: #A39D94; cursor: default; }
+.cal button:focus-visible { outline: 2px solid var(--sea); outline-offset: 1px; }
+.cal-head { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; align-items: center; text-align: center; margin-bottom: .5rem; }
+.cal-head strong { font-weight: 500; }
+.cal-head svg { width: 1.4rem; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.cal-days span { font-size: .8rem; color: var(--muted); }
+.cal .wedding { background: var(--greige); font-weight: 500; }
+.cal .picked { background: var(--sea); color: #fff; }
+.cal .wedding.picked { box-shadow: 0 0 0 3px var(--greige); }
 .hp { position: absolute; left: -9999px; }
 .status { margin: 0; font-size: .95rem; }
 .status.ok { color: var(--olive-text); }
