@@ -18,6 +18,12 @@ const addDays = (d, n) => new Date(d.getTime() + n * DAY);
 const WEEKDAY = ['su', 'ma', 'ti', 'ke', 'to', 'pe', 'la'];
 const MONTH = ['tammikuu', 'helmikuu', 'maaliskuu', 'huhtikuu', 'toukokuu', 'kesäkuu', 'heinäkuu', 'elokuu', 'syyskuu', 'lokakuu', 'marraskuu', 'joulukuu'];
 const pretty = (s) => { const d = toDate(s); return `${WEEKDAY[d.getUTCDay()]} ${d.getUTCDate()}.${d.getUTCMonth() + 1}.`; };
+// Dates typed by hand into the sheet can arrive as plain text ("5.6.2027"): turn them into 2027-06-05.
+const isoDate = (s) => {
+  const m = String(s || '').trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : s;
+};
+const withIsoDates = (o) => ({ ...o, arrive: isoDate(o.arrive), depart: isoDate(o.depart) });
 
 // ---------- Countdown ----------
 (function countdown() {
@@ -51,8 +57,8 @@ const EXAMPLE = [
 
 function renderChart(guests) {
   const chart = $('#chart');
-  const list = guests.filter((g) => g.arrive && g.depart && g.depart >= g.arrive)
-    .sort((a, b) => a.arrive.localeCompare(b.arrive) || a.depart.localeCompare(b.depart));
+  // Same order as the rows in the sheet (Lasse, 28.12.2026)
+  const list = guests.map(withIsoDates).filter((g) => g.arrive && g.depart && g.depart >= g.arrive);
 
   if (!list.length) {
     chart.style.removeProperty('--days');
@@ -302,6 +308,7 @@ const isCouple = (me) => /\bElla\b/.test(me.name) && /\bLasse\b/.test(me.name);
 const root = document.documentElement.classList;
 
 function fillForm(me) {
+  me = withIsoDates(me);
   root.toggle('couple', isCouple(me));
   root.toggle('answered', !!me.attending);
   // Who's coming: one checkbox per invited person (avecs are set by Ella & Lasse), shown only for 2+.
