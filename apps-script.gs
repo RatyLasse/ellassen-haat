@@ -10,7 +10,9 @@
  *
  * Only people with a valid invite link can see the guest list or save answers.
  * "Näkyvyys" is each guest's own choice for their dates and flights:
- *   kaikille = shown to all invited guests, vain meille = only you two see them, ei = not given.
+ *   kaikille = shown to all invited guests, ei = not given,
+ *   vain meille = only you two see them: here, and on the site with your own invite link.
+ * Your own invitation is the row whose names include both "Ella" and "Lasse".
  * "Viesti" is always private.
  *
  * "Avec" is yours to fill in: who else the invitation covers, e.g. "Kaija" or "Iida & Erik".
@@ -145,13 +147,21 @@ const joinNames_ = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ')
 const json_ = (o) => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 const isYes_ = (v) => !/^(ei|no|n)$/i.test(v || '');
 
-function publicList_(rows) {
+// Ella & Lasse's own invitation. Same rule as isCouple in app.js; guests can't change the names on a row.
+const isCouple_ = (r) => { const n = joinNames_(names_(r)); return /\bElla\b/.test(n) && /\bLasse\b/.test(n); };
+
+// What this invitation may see: "kaikille" for everyone, "vain meille" only for Ella & Lasse.
+function guestList_(rows, me) {
+  const couple = isCouple_(me);
+  const isPrivate = (r) => /^vain meille$/i.test(r.share);
   return rows
-    .filter((r) => r.name && r.attending && isYes_(r.attending) && /^kaikille$/i.test(r.share) && r.arrive && r.depart)
+    .filter((r) => r.name && r.attending && isYes_(r.attending) && r.arrive && r.depart
+      && (/^kaikille$/i.test(r.share) || (couple && isPrivate(r))))
     .map((r) => ({
       name: joinNames_(coming_(r)),
       people: coming_(r).length,
       arrive: r.arrive, depart: r.depart, flightIn: r.flightIn, flightOut: r.flightOut,
+      ...(isPrivate(r) && { onlyUs: true }), // marked on the site, so you know others don't see it
     }));
 }
 
@@ -169,7 +179,7 @@ function doGet(e) {
   const rows = rows_();
   const me = k ? rows.find((r) => r.code && r.code === k) : null;
   if (!me) return json_({ ok: false, error: 'invalid' });
-  return json_({ ok: true, me: mine_(me), guests: publicList_(rows), contacts: contacts_() });
+  return json_({ ok: true, me: mine_(me), guests: guestList_(rows, me), contacts: contacts_() });
 }
 
 function doPost(e) {

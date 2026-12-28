@@ -91,7 +91,8 @@ function renderChart(guests) {
     // The name sits above the start of its bar. Late arrivals have little room on the right, so theirs ends where the bar ends.
     const late = days + 2 - start < 7 && end - 2 > days + 2 - start;
     const ppl = Number(g.people) > 2 ? ` <small>×${Number(g.people)}</small>` : '';
-    html += `<div class="name${late ? ' late' : ''}" style="grid-row:${row};grid-column:${late ? `2/${end}` : `${start}/-1`}" title="${esc(g.name)}">${esc(g.name)}${ppl}</div>`;
+    const only = g.onlyUs ? ' <small>vain meille</small>' : ''; // sent only to Ella & Lasse's own link
+    html += `<div class="name${late ? ' late' : ''}" style="grid-row:${row};grid-column:${late ? `2/${end}` : `${start}/-1`}" title="${esc(g.name)}">${esc(g.name)}${ppl}${only}</div>`;
     html += `<div class="bar${n % 2 ? ' alt' : ''}" style="grid-row:${row};grid-column:${start}/${end}" title="${esc(g.name)}: ${pretty(g.arrive)} – ${pretty(g.depart)}"></div>`;
   });
   chart.innerHTML = html;
