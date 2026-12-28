@@ -5,7 +5,7 @@
   --sand: #BFA191;
   --butter: #FFF0B4;
   --butter-soft: #FFF5D2;
-  --rose: #E1A6B6;
+  --gold: #E9C9A0; /* the & on the phone photo */
   --ink: #2B2A27;
   --muted: #625D54;
   --olive: #687851;
@@ -78,7 +78,7 @@ p { margin: 0 0 .75rem; }
 .hero-text > div { display: flex; flex-direction: column; align-items: center; text-shadow: 0 0 14px rgba(8, 24, 24, .6), 0 1px 3px rgba(8, 24, 24, .45); }
 .eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: 1rem; margin-bottom: 1rem; opacity: .9; }
 .hero h1 { font-size: clamp(3.2rem, 14vw, 5rem); text-shadow: 0 1px 18px rgba(0,0,0,.25); }
-.amp { font-weight: 300; margin: 0 .02em; color: var(--rose); }
+.amp { font-weight: 300; margin: 0 .02em; color: var(--gold); }
 .when { font-size: 1.15rem; margin: .8rem 0 .4rem; }
 .countdown { font-size: .95rem; min-height: 1.6em; opacity: .9; }
 .cta { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; margin-top: 1.5rem; }
@@ -289,9 +289,8 @@ section > .note { text-align: center; }
 /* Dress code */
 .lead { text-align: center; max-width: 30rem; margin: 0 auto 2rem; }
 .swatch-title { text-align: center; font-weight: 500; font-size: .95rem; margin-bottom: .9rem; }
-.swatches { list-style: none; padding: 0; margin: 0 auto 2rem; max-width: 18rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem .9rem; }
-.swatches li { display: grid; justify-items: center; gap: .4rem; font-size: .8rem; color: var(--muted); width: 3.6rem; text-align: center; }
-.swatches li::before { content: ""; width: 3rem; height: 3rem; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.swatches { list-style: none; padding: 0; margin: 0 auto 2rem; width: 100%; max-width: 21rem; display: flex; justify-content: center; gap: .6rem; }
+.swatches li { flex: 0 1 2.4rem; aspect-ratio: 1; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
 .tips { max-width: 30rem; margin: 0 auto 1.25rem; padding-left: 1.2rem; }
 .tips li { margin-bottom: .5rem; }
 .tips li::marker { color: var(--sand); }
