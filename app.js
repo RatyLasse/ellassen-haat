@@ -75,21 +75,24 @@ function renderChart(guests) {
   const first = MONTH[from.getUTCMonth()], last = MONTH[to.getUTCMonth()];
   const month = (first === last ? first : `${first.replace(/kuu$/, '')}–${last}`) + ` ${to.getUTCFullYear()}`;
 
-  let html = `<div class="wed" style="grid-column:${idx(WEDDING) + 2};grid-row:1/${list.length + 3}"></div>`;
+  let html = `<div class="wed" style="grid-column:${idx(WEDDING) + 2};grid-row:2/${list.length + 4}"></div>`;
   html += `<div class="month" style="grid-row:1">${month}</div>`;
   const counts = new Array(days).fill(0);
   for (const g of list) for (let i = idx(g.arrive); i <= idx(g.depart); i++) counts[i] += Number(g.people) || 1;
   for (let i = 0; i < days; i++) {
     const d = addDays(from, i);
-    html += `<div class="hd" style="grid-column:${i + 2};grid-row:1">${WEEKDAY[d.getUTCDay()]}<b>${d.getUTCDate()}</b></div>`;
-    html += `<div class="count${counts[i] ? '' : ' zero'}" style="grid-column:${i + 2};grid-row:2" title="${counts[i]} henkeä">${counts[i]}</div>`;
+    html += `<div class="hd" style="grid-column:${i + 2};grid-row:2">${WEEKDAY[d.getUTCDay()]}<b>${d.getUTCDate()}</b></div>`;
+    html += `<div class="count${counts[i] ? '' : ' zero'}" style="grid-column:${i + 2};grid-row:3" title="${counts[i]} henkeä">${counts[i]}</div>`;
   }
-  html += `<div class="label note" style="grid-row:2;font-size:.75rem">paikalla</div>`;
+  html += `<div class="label" style="grid-row:3">paikalla</div>`;
   list.forEach((g, n) => {
-    const row = n + 3;
+    const row = n + 4;
+    const start = idx(g.arrive) + 2, end = idx(g.depart) + 3;
+    // The name sits above the start of its bar. Late arrivals have little room on the right, so theirs ends where the bar ends.
+    const late = days + 2 - start < 7 && end - 2 > days + 2 - start;
     const ppl = Number(g.people) > 2 ? ` <small>×${Number(g.people)}</small>` : '';
-    html += `<div class="label" style="grid-row:${row}" title="${esc(g.name)}">${esc(g.name)}${ppl}</div>`;
-    html += `<div class="bar${n % 2 ? ' alt' : ''}" style="grid-row:${row};grid-column:${idx(g.arrive) + 2}/${idx(g.depart) + 3}" title="${esc(g.name)}: ${pretty(g.arrive)} – ${pretty(g.depart)}"></div>`;
+    html += `<div class="name${late ? ' late' : ''}" style="grid-row:${row};grid-column:${late ? `2/${end}` : `${start}/-1`}" title="${esc(g.name)}">${esc(g.name)}${ppl}</div>`;
+    html += `<div class="bar${n % 2 ? ' alt' : ''}" style="grid-row:${row};grid-column:${start}/${end}" title="${esc(g.name)}: ${pretty(g.arrive)} – ${pretty(g.depart)}"></div>`;
   });
   chart.innerHTML = html;
   // Early arrivals can make the chart wider than a phone: start from the wedding week, not from the first arrival.
