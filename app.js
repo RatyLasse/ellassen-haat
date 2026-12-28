@@ -160,8 +160,8 @@ const checkPeople = () => {
   $('#people-err').hidden = !bad;
   return !bad;
 };
-form.addEventListener('change', checkPeople);
-// Nothing is preselected for who sees the dates, so each guest makes the choice.
+form.addEventListener('change', (e) => { if (e.target.name === 'coming' || !$('#people-err').hidden) checkPeople(); });
+// New answers start with "Kaikille vieraille" (Lasse, 28.12.2026). Only the removed "En kerro vielä" answer leaves this empty.
 const checkShare = () => {
   const bad = form.attending.value === 'yes' && !form.share.value;
   $('#share').classList.toggle('invalid', bad);
@@ -271,7 +271,8 @@ function fillForm(me) {
   $('#greeting').textContent = `Tervetuloa häihimme ${me.name}!`;
   // Who's coming: one checkbox per invited person (avecs are set by Ella & Lasse), shown only for 2+.
   const invited = me.invited || [me.name];
-  const coming = me.coming || invited;
+  // Nobody is ticked until the guest does it, so an avec isn't announced by accident. Earlier answers come back as saved.
+  const coming = me.attending === 'yes' ? me.coming || invited : invited.length < 2 ? invited : [];
   $('#people').hidden = invited.length < 2;
   $('#people-list').innerHTML = invited.map((n) =>
     `<label><input type="checkbox" name="coming" value="${esc(n)}"${coming.includes(n) ? ' checked' : ''}> ${esc(n)}</label>`).join('');
@@ -279,7 +280,9 @@ function fillForm(me) {
   const diet = (me.message || '').match(DIET);
   form.diet.value = diet ? diet[1] : '';
   if (diet) form.message.value = me.message.replace(DIET, '');
-  if (me.share) form.share.value = me.share; // the old answer "none" (option removed 28.12.2026) ticks nothing, so the guest picks again
+  // "none" is the removed "En kerro vielä": tick nothing, so those dates never become public unnoticed
+  const share = me.share || (me.attending === 'yes' ? '' : 'all');
+  for (const el of form.share) el.checked = el.value === share;
   if (me.attending) {
     form.attending.value = me.attending;
     form.querySelector('[type=submit]').textContent = 'Päivitä';
