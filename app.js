@@ -181,7 +181,7 @@ const root = document.documentElement.classList;
 function fillForm(me) {
   root.toggle('couple', isCouple(me));
   root.toggle('answered', !!me.attending);
-  $('#greeting').textContent = `Hei ${me.name}!`;
+  $('#greeting').textContent = `Tervetuloa häihimme, ${me.name}!`;
   // Who's coming: one checkbox per invited person (avecs are set by Ella & Lasse), shown only for 2+.
   const invited = me.invited || [me.name];
   const coming = me.coming || invited;
