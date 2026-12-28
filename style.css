@@ -150,12 +150,6 @@ section { padding: 4rem 0 1rem; }
 .note { color: var(--muted); font-size: .9rem; }
 section > .note { text-align: center; }
 
-/* Timeline */
-.timeline { list-style: none; padding: 0; margin: 0 auto 1.25rem; max-width: 22rem; }
-.timeline li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-.timeline li:last-child { border-bottom: 0; }
-.time { font-family: var(--serif); font-size: 1.5rem; color: var(--olive-text); line-height: 1.2; }
-
 /* Cards */
 .cards { display: grid; gap: 1rem; margin-top: 2rem; }
 .card { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
@@ -191,26 +185,34 @@ section > .note { text-align: center; }
 .viewer .prev { left: 1rem; top: calc(50% - 1.625rem); }
 .viewer .next { right: 1rem; top: calc(50% - 1.625rem); }
 
-/* Programme: one line per day, tap to open */
+/* Programme: one line per day, tap to open. Date and title share one line and one size; everything inside a day
+   is plain body text starting under the title. The wedding day stands out by its box only (Lasse: no extra sizes or bolding). */
 .days { list-style: none; padding: 0; margin: 0 0 1rem; }
 .days li { border-bottom: 1px solid var(--line); }
 .days > li:last-child { border-bottom: 0; }
-.days summary { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0; cursor: pointer; list-style: none; }
+.days summary { display: grid; grid-template-columns: 5.75rem 1fr auto; gap: .75rem; align-items: baseline; padding: 1rem 0; cursor: pointer; list-style: none; }
 .days summary::-webkit-details-marker { display: none; }
-.days summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--sea); transition: transform .2s; }
+.days summary::after { content: "+"; align-self: center; font-size: 1.5rem; line-height: 1; color: var(--sea); transition: transform .2s; }
 .days details[open] summary::after { transform: rotate(45deg); }
-.days .date { color: var(--muted); font-size: .85rem; line-height: 1.2; }
-.days .date b { display: block; font: 500 1.5rem/1.2 var(--serif); color: var(--olive-text); }
-.days .title { font: 500 1.35rem/1.2 var(--serif); }
+.days .date, .days .title { font: 500 1.5rem/1.2 var(--serif); }
+.days .date { color: var(--olive-text); white-space: nowrap; }
+.days .date b { font-weight: inherit; margin-left: .25em; }
+.days .extra .date b { margin-left: 0; }
 .days p { margin: 0; }
-.days details p { padding: 0 0 1.25rem 4.5rem; }
+.days details p { padding: 0 0 1.25rem 6.5rem; }
 .days details p + p { margin-top: -.5rem; }
-.days .wedding details .note { padding-left: 0; text-align: center; }
 .days strong { font-weight: 500; }
 .days .wedding { background: var(--greige); border-radius: var(--radius); padding: 0 1rem; margin: .5rem -1rem; border-bottom: 0; }
-.days .timeline { max-width: none; margin: -.5rem 0 .5rem; }
-.days .timeline li { grid-template-columns: 3.5rem 1fr; padding: .75rem 0; border-color: rgba(0,0,0,.08); }
-.days .timeline .time { font-size: 1.35rem; }
+.days .timeline { list-style: none; margin: 0; padding-left: 6.5rem; }
+.days .timeline li { padding: 0 0 1rem; border: 0; }
+.days .timeline .time { display: inline-block; min-width: 3.25rem; font: inherit; color: inherit; }
+.days .timeline .place { display: block; color: var(--muted); }
+/* Narrow phones: a touch smaller, so titles stay on one line */
+@media (max-width: 379px) {
+  .days summary { grid-template-columns: 4.75rem 1fr auto; }
+  .days .date, .days .title { font-size: 1.3rem; }
+  .days details p, .days .timeline { padding-left: 5.5rem; }
+}
 
 /* ---------- Who's there chart ---------- */
 .demo-note { text-align: center; font-size: .85rem; color: var(--olive-text); background: var(--greige); border-radius: 999px; padding: .35rem 1rem; margin: 0 auto 1rem; width: fit-content; }
@@ -351,12 +353,11 @@ section > .note { text-align: center; }
   .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 0; }
   .days > li, .days .wedding { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.75rem; margin: 0; }
   .days .wedding { background: var(--greige); border-color: var(--greige); }
-  .days summary { grid-template-columns: 3.5rem 1fr; padding: 0 0 1rem; cursor: default; }
+  .days summary { grid-template-columns: auto 1fr; padding: 0 0 1rem; cursor: default; }
   .days summary::after { display: none; }
-  .days .title { font-size: 1.5rem; }
   .days details p { padding: 0 0 .75rem; font-size: 1rem; }
   .days details p + p { margin-top: 0; }
-  .days .timeline { margin: 0 0 .5rem; }
+  .days .timeline { padding-left: 0; }
 
   /* Travel: Palmezzo next to its map, flights and accommodation below */
   .cards { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
