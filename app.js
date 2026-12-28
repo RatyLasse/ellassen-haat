@@ -201,15 +201,19 @@ $('#clear-dates').addEventListener('click', () => {
   cal.className = 'cal';
   document.body.append(cal);
   let input, month; // the field being filled, and the visible month as "2027-06"
+  let closing;
+  cal.addEventListener('close', () => clearTimeout(closing));
 
   function render() {
     const first = toDate(month + '-01');
     const y = first.getUTCFullYear(), m = first.getUTCMonth();
-    const picked = [form.arrive.value, form.depart.value];
+    const from = form.arrive.value, to = form.depart.value;
+    const trip = from && to > from; // both chosen: the days between are painted too
     let days = '';
     for (let d = first; d.getUTCMonth() === m; d = addDays(d, 1)) {
       const s = iso(d);
-      const cls = [s === WEDDING && 'wedding', picked.includes(s) && 'picked'].filter(Boolean).join(' ');
+      const cls = [s === WEDDING && 'wedding', (s === from || s === to) && 'picked',
+        trip && s === from && 'from', trip && s === to && 'to', trip && s > from && s < to && 'between'].filter(Boolean).join(' ');
       days += `<button type="button" data-day="${s}" class="${cls}"${s < input.min || s > input.max ? ' disabled' : ''}`
         + ` aria-label="${pretty(s)}${s === WEDDING ? ' hääpäivä' : ''}"${s === input.value ? ' aria-current="date"' : ''}`
         + `${d === first ? ` style="grid-column:${(d.getUTCDay() + 6) % 7 + 1}"` : ''}>${d.getUTCDate()}</button>`;
@@ -246,8 +250,12 @@ $('#clear-dates').addEventListener('click', () => {
       return;
     }
     input.value = btn.dataset.day;
-    cal.close();
     input.dispatchEvent(new Event('change', { bubbles: true }));
+    render();
+    focusDay(input.value);
+    // Stays open for a moment, so the guest sees the painted days
+    clearTimeout(closing);
+    closing = setTimeout(() => cal.close(), form.arrive.value && form.depart.value ? 700 : 250);
   });
   cal.addEventListener('keydown', (e) => {
     const move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
