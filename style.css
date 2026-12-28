@@ -7,9 +7,9 @@
   --ink: #2B2A27;
   --muted: #575249;
   --olive: #687851;
-  --olive-text: #4C5937;
+  --olive-text: #5E6546;
   --sage: #CCDFC6;
-  --greige: #E2D0BF;
+  --greige: #EDE2D7;
   --sea: #234D74;
   --sea-light: #BADDEF;
   --line: #C9DFEC;
@@ -186,7 +186,7 @@ section > .note { text-align: center; }
 .viewer .next { right: 1rem; top: calc(50% - 1.625rem); }
 
 /* Programme: one line per day, tap to open. Date and title share one line and one size; everything inside a day
-   is plain body text starting under the title. The wedding day stands out by its box only (Lasse: no extra sizes or bolding). */
+   starts under the title. The wedding day stands out by its box only (Lasse: no bigger or bolder title). */
 .days { list-style: none; padding: 0; margin: 0 0 1rem; }
 .days li { border-bottom: 1px solid var(--line); }
 .days > li:last-child { border-bottom: 0; }
@@ -205,8 +205,7 @@ section > .note { text-align: center; }
 .days .wedding { background: var(--greige); border-radius: var(--radius); padding: 0 1rem; margin: .5rem -1rem; border-bottom: 0; }
 .days .timeline { list-style: none; margin: 0; padding-left: 6.5rem; }
 .days .timeline li { padding: 0 0 1rem; border: 0; }
-.days .timeline .time { display: inline-block; min-width: 3.25rem; font: inherit; color: inherit; }
-.days .timeline .place { display: block; color: var(--muted); }
+.days .timeline .time { display: block; font: 400 1.35rem/1.2 var(--serif); color: var(--olive-text); }
 /* Narrow phones: a touch smaller, so titles stay on one line */
 @media (max-width: 379px) {
   .days summary { grid-template-columns: 4.75rem 1fr auto; }
