@@ -45,7 +45,7 @@ Always write the couple as **Ella & Lasse** (Ella first).
 Undecided content stays on the page but shows only with their own invite link (the invitation whose name includes both "Ella" and "Lasse"; `isCouple` in `app.js`).
 
 - `class="couple-only"`: only they see it. `class="guests-only"`: everyone else sees it. `class="only-us"`: the dashed note reminding them that a part is not public yet.
-- Hidden now: all programme days except the wedding day, and the whole dress code. Keep new edits to these hidden until they ask to publish.
+- Hidden now: all programme days except the wedding day, and the dress code except its colour dots (public since 28.12.2026). Keep new edits to these hidden until they ask to publish.
 - To publish: remove `couple-only` from that part, and delete its `guests-only` text and `only-us` note.
 - This hides, it does not protect: the text is still in the public page code and repo. Never put anything secret there.
 
@@ -63,7 +63,7 @@ Undecided content stays on the page but shows only with their own invite link (t
 ## Accommodation and trip length (background, handle with discretion)
 
 - Guests book their own flights and accommodation. That is the baseline the site states.
-- Ella & Lasse will privately invite the few guests who stay at Palmezzo. The site must not mention Palmezzo's capacity, who stays there, or anything that makes other guests feel left out. Palmezzo is presented only as the shared meeting place ("tukikohta").
+- Ella & Lasse will privately invite the few guests who stay at Palmezzo. The site must not mention Palmezzo's capacity, who stays there, or anything that makes other guests feel left out. Palmezzo is presented as where Ella & Lasse stay (9–13 June) and celebrate the wedding, not as an open invitation to hang out there every day (Lasse, 28.12.2026).
 - Ella & Lasse will likely stay in Croatia longer than 9–13 June, maybe moving on 13.6. to another (cheaper) place nearby for a few days with friends who want to extend. Not confirmed: don't put it on the site until they ask.
 
 ## Still open (ask before adding)
