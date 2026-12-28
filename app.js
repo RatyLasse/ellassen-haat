@@ -333,12 +333,16 @@ function fillForm(me) {
 
 // Phone numbers in the footer: they come from the guest sheet, only for invite-link holders.
 const telHref = (p) => { const d = p.replace(/[^\d+]/g, ''); return 'tel:' + (d.startsWith('0') ? '+358' + d.slice(1) : d); };
+// The WhatsApp group link stays in the sheet but is hidden from everyone for now (Lasse, 28.12.2026).
+// To show it again, set this to true.
+const SHOW_WHATSAPP = false;
+const visibleContacts = (list) => (list || []).filter((c) => SHOW_WHATSAPP || !/whatsapp|wa\.me/i.test(c.name + ' ' + c.phone));
 function renderContacts(list) {
   const el = $('#phones');
   if (!el) return;
-  // A row whose value is a web link (e.g. the WhatsApp group) shows as a link named by its first column.
+  // A row whose value is a web link shows as a link named by its first column.
   const isLink = (c) => /^https:\/\//.test(c.phone);
-  const rows = list || [];
+  const rows = visibleContacts(list);
   el.innerHTML = [
     ...rows.filter(isLink).map((c) => `<a href="${esc(c.phone)}" target="_blank" rel="noopener">${esc(c.name)}&nbsp;↗</a>`),
     ...rows.filter((c) => !isLink(c)).map((c) => `${esc(c.name)} <a href="${esc(telHref(c.phone))}">${esc(c.phone)}</a>`),
@@ -384,7 +388,7 @@ async function load(afterSave) {
       renderContacts([]);
       return noInvite('Kutsulinkki ei toimi. Laita viestiä Ellalle tai Lasselle, niin korjataan.');
     }
-    localStorage.setItem(CACHE, JSON.stringify({ k: code, me: data.me, guests: data.guests, contacts: data.contacts }));
+    localStorage.setItem(CACHE, JSON.stringify({ k: code, me: data.me, guests: data.guests, contacts: visibleContacts(data.contacts) }));
     if (form.hidden || afterSave) fillForm(data.me); // don't overwrite answers the guest is already editing
     renderChart(data.guests || []);
     renderContacts(data.contacts);
