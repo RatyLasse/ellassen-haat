@@ -214,11 +214,13 @@
         <div class="trip">
           <p class="opt">Eikö matka ole vielä varattu? Jätä päivät tyhjiksi ja lisää ne myöhemmin samasta linkistä.</p>
           <div class="row">
-            <label>Tulopäivä
-              <input name="arrive" type="date" min="2027-05-01" max="2027-08-31">
+            <label><span id="arrive-label">Tulopäivä</span>
+              <input name="arrive" type="hidden" min="2027-05-01" max="2027-08-31">
+              <button id="arrive-date" class="date" type="button" data-for="arrive" aria-haspopup="dialog" aria-labelledby="arrive-label arrive-date">Valitse päivä</button>
             </label>
-            <label>Lähtöpäivä
-              <input name="depart" type="date" min="2027-05-01" max="2027-08-31">
+            <label><span id="depart-label">Lähtöpäivä</span>
+              <input name="depart" type="hidden" min="2027-05-01" max="2027-08-31">
+              <button id="depart-date" class="date" type="button" data-for="depart" aria-haspopup="dialog" aria-labelledby="depart-label depart-date">Valitse päivä</button>
             </label>
           </div>
           <button id="clear-dates" class="btn ghost small" type="button" hidden>Tyhjennä päivät</button>
