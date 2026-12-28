@@ -45,7 +45,7 @@ Always write the couple as **Ella & Lasse** (Ella first).
 Undecided content stays on the page but shows only with their own invite link (the invitation whose name includes both "Ella" and "Lasse"; `isCouple` in `app.js`).
 
 - `class="couple-only"`: only they see it. `class="guests-only"`: everyone else sees it. `class="only-us"`: the dashed note reminding them that a part is not public yet.
-- Hidden now: all programme days except the wedding day, and the dress code description, colour heading and tips (guests see only "Kesäinen juhlava", the colour dots and the closing "Tarkennamme pukukoodia vielä." note; Lasse, 28.12.2026). Keep new edits to these hidden until they ask to publish.
+- Hidden now: all programme days except the wedding day, and the dress code description, colour heading and tips (guests see only "Kesäisen juhlava", the colour dots and the closing "Tarkennamme pukukoodia vielä." note; Lasse, 28.12.2026). Keep new edits to these hidden until they ask to publish.
 - To publish: remove `couple-only` from that part, and delete its `guests-only` text and `only-us` note.
 - This hides, it does not protect: the text is still in the public page code and repo. Never put anything secret there.
 
@@ -57,7 +57,7 @@ Undecided content stays on the page but shows only with their own invite link (t
 - RSVP deadline 31.3.2027 (our proposal, Lasse can change it). It is a line in the Vieraat section, hidden once the guest has answered; the form does not close.
 - About 40 guests. Nearest airport: Split (SPU).
 - No gifts wished: guests travelling to Croatia is the gift.
-- Dress code (Pukukoodi section): my draft "Kesäinen juhlava". Ella will develop it further (colours, inspiration photos, sketches). The section in index.html is a template with comments showing where to add things. Keep its colours in the site palette.
+- Dress code (Pukukoodi section): my draft "Kesäisen juhlava". Ella will develop it further (colours, inspiration photos, sketches). The section in index.html is a template with comments showing where to add things. Keep its colours in the site palette.
 - Flights: Finnair flies HEL–SPU direct Apr–Oct 2027. Norwegian has flown it in summers (2027 not confirmed yet). Air Serbia HEL–BEG resumes Apr 2027 (Mon/Thu/Sun), but a BEG–SPU connection is unconfirmed, so it's not on the site. The site links to a live Google Flights search (no flight API: free ones no longer exist and keys can't live on a public static site).
 
 ## Accommodation and trip length (background, handle with discretion)
