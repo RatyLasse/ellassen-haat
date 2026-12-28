@@ -378,6 +378,10 @@ section > .note { text-align: center; }
 .if-answered { display: none; }
 .answered .if-answered { display: inline; }
 .answered .if-new { display: none; }
+.if-loading { display: none; }
+.btn.loading .if-loading { display: inline; }
+.btn.loading .if-new, .btn.loading .if-answered { display: none; }
+.btn.loading:disabled { opacity: .8; }
 
 /* Drafts only Ella & Lasse see (their own invite link sets .couple on <html>) */
 html:not(.couple) .couple-only, .couple .guests-only { display: none !important; }

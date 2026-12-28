@@ -127,7 +127,22 @@ const syncForm = () => {
   form.message.placeholder = form.attending.value === 'no' ? 'Terveisiä meille…' : 'Kysymykset, terveiset…';
 };
 
+// The form opens only once the guest's own details are in it (names, earlier answers).
+// Tapped before that, the button shows "Ladataan…" and the form opens as soon as they arrive.
+let ready = false, loading = false, openWhenReady = false;
+function waiting(on) {
+  openWhenReady = on;
+  $('#open-form').classList.toggle('loading', on);
+  $('#open-form').disabled = on;
+}
+
 function openForm() {
+  if (!ready) {
+    waiting(true);
+    $('#vieraat').scrollIntoView({ behavior: 'smooth' });
+    if (!loading) load(); // the first try failed: try again
+    return;
+  }
   form.hidden = false;
   $('#open-form').hidden = true;
   form.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -273,6 +288,8 @@ function fillForm(me) {
   }
   syncForm();
   syncDates();
+  ready = true;
+  if (openWhenReady) { waiting(false); openForm(); }
 }
 
 // Phone numbers in the footer: they come from the guest sheet, only for invite-link holders.
@@ -293,6 +310,9 @@ function renderContacts(list) {
 // Without an invite link there's nothing to fill in: show a short note instead.
 function noInvite(msg) {
   root.remove('couple', 'answered');
+  ready = false;
+  waiting(false);
+  form.hidden = true;
   $('#open-form').hidden = true;
   $('#chart').innerHTML = `<p class="note invite-note">${msg}</p>`;
 }
@@ -315,6 +335,7 @@ async function load(afterSave) {
     cached = null;
     root.remove('couple', 'answered'); // a different invite link was opened on this device
   }
+  loading = true;
   try {
     const res = await fetch(`${API_URL}?k=${encodeURIComponent(code)}`);
     const data = await res.json();
@@ -330,6 +351,9 @@ async function load(afterSave) {
     renderContacts(data.contacts);
   } catch {
     if (!cached) $('#chart').innerHTML = '<p class="note">Vieraslistaa ei saatu ladattua. Kokeile hetken päästä uudelleen.</p>';
+    waiting(false);
+  } finally {
+    loading = false;
   }
 }
 
