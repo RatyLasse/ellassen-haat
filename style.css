@@ -205,6 +205,7 @@ section > .note { text-align: center; }
 .days p { margin: 0; }
 .days details p { padding: 0 0 1.25rem 4.5rem; }
 .days details p + p { margin-top: -.5rem; }
+.days .wedding details .note { padding-left: 0; text-align: center; }
 .days strong { font-weight: 500; }
 .days .wedding { background: var(--greige); border-radius: var(--radius); padding: 0 1rem; margin: .5rem -1rem; border-bottom: 0; }
 .days .timeline { max-width: none; margin: -.5rem 0 .5rem; }
