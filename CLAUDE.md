@@ -45,7 +45,7 @@ Always write the couple as **Ella & Lasse** (Ella first).
 Undecided content stays on the page but shows only with their own invite link (the invitation whose name includes both "Ella" and "Lasse"; `isCouple` in `app.js`).
 
 - `class="couple-only"`: only they see it. `class="guests-only"`: everyone else sees it. `class="only-us"`: the dashed note reminding them that a part is not public yet.
-- Hidden now: all programme days except the wedding day, and the dress code except its colour dots (public since 28.12.2026). Keep new edits to these hidden until they ask to publish.
+- Hidden now: all programme days except the wedding day, and the dress code tips list (style, description and colour dots are public since 28.12.2026). Keep new edits to these hidden until they ask to publish.
 - To publish: remove `couple-only` from that part, and delete its `guests-only` text and `only-us` note.
 - This hides, it does not protect: the text is still in the public page code and repo. Never put anything secret there.
 
