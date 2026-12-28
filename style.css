@@ -305,6 +305,8 @@ section > .note { text-align: center; }
   .card.palmezzo { grid-column: 1 / -1; }
   h2 { font-size: 2.8rem; }
 }
+/* The map is desktop only, also when a wide window is narrowed after app.js has loaded it */
+.map { display: none; }
 /* ---------- Desktop: use the extra width (phones are unaffected) ---------- */
 @media (min-width: 1000px) {
   main { max-width: 70rem; padding: 0 2.5rem; font-size: 1.0625rem; }
@@ -327,7 +329,7 @@ section > .note { text-align: center; }
   .cards { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .card { padding: 2rem; }
   .card.palmezzo { grid-column: auto; }
-  .map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); min-height: 18rem; }
+  .map { display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); min-height: 18rem; }
   .map iframe { display: block; width: 100%; height: 100%; border: 0; }
   .card.palmezzo .gallery { margin: .75rem 0 1.5rem; }
   .card .gallery { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }
