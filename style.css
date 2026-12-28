@@ -1,14 +1,19 @@
-/* Palette: warm white, sand, olive, Adriatic blue */
+/* Palette: the dress code colours (same seven as the dots in Pukukoodi) on warm white.
+   --butter-soft is a lighter tint for backgrounds, --olive-text a darker olive for small text. */
 :root {
   --bg: #FBF8F3;
-  --sand: #EFE6D6;
-  --sand-dark: #E9C9A0;
+  --sand: #BFA191;
+  --butter: #FFF0B4;
+  --butter-soft: #FFF5D2;
+  --rose: #E1A6B6;
   --ink: #2B2A27;
   --muted: #625D54;
-  --olive: #5E6546;
-  --sea: #2E5E7E;
-  --sea-light: #B9CFD8;
-  --line: #E4DCCD;
+  --olive: #687851;
+  --olive-text: #56643F;
+  --sage: #CCDFC6;
+  --sea: #234D74;
+  --sea-light: #BADDEF;
+  --line: #E9DED7;
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Jost", system-ui, sans-serif;
   --radius: 14px;
@@ -73,7 +78,7 @@ p { margin: 0 0 .75rem; }
 .hero-text > div { display: flex; flex-direction: column; align-items: center; text-shadow: 0 0 14px rgba(8, 24, 24, .6), 0 1px 3px rgba(8, 24, 24, .45); }
 .eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: 1rem; margin-bottom: 1rem; opacity: .9; }
 .hero h1 { font-size: clamp(3.2rem, 14vw, 5rem); text-shadow: 0 1px 18px rgba(0,0,0,.25); }
-.amp { font-weight: 300; margin: 0 .02em; color: var(--sand-dark); }
+.amp { font-weight: 300; margin: 0 .02em; color: var(--rose); }
 .when { font-size: 1.15rem; margin: .8rem 0 .4rem; }
 .countdown { font-size: .95rem; min-height: 1.6em; opacity: .9; }
 .cta { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; margin-top: 1.5rem; }
@@ -150,7 +155,7 @@ section > .note { text-align: center; }
 .timeline { list-style: none; padding: 0; margin: 0 auto 1.25rem; max-width: 22rem; }
 .timeline li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
 .timeline li:last-child { border-bottom: 0; }
-.time { font-family: var(--serif); font-size: 1.5rem; color: var(--olive); line-height: 1.2; }
+.time { font-family: var(--serif); font-size: 1.5rem; color: var(--olive-text); line-height: 1.2; }
 
 /* Cards */
 .cards { display: grid; gap: 1rem; margin-top: 2rem; }
@@ -158,11 +163,11 @@ section > .note { text-align: center; }
 .card p:last-child { margin-bottom: 0; }
 .link {
   font-weight: 500; display: inline-block; margin-top: .25rem;
-  text-decoration: underline 1px rgba(46, 94, 126, .45); text-underline-offset: .3em;
+  text-decoration: underline 1px rgba(35, 77, 116, .45); text-underline-offset: .3em;
   border-radius: 4px; -webkit-tap-highlight-color: transparent; transition: background-color .15s;
 }
 .link:hover { text-decoration-color: var(--sea); }
-.link:active { background: rgba(46, 94, 126, .12); }
+.link:active { background: rgba(35, 77, 116, .12); }
 .gallery { display: flex; gap: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: -.5rem -.5rem 1.25rem; scrollbar-width: none; }
 .palmezzo .gallery { margin-top: .5rem; }
 /* Phone: the next photo peeks in from the edge, so it's clear there are more */
@@ -196,19 +201,19 @@ section > .note { text-align: center; }
 .days summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--sea); transition: transform .2s; }
 .days details[open] summary::after { transform: rotate(45deg); }
 .days .date { color: var(--muted); font-size: .85rem; line-height: 1.2; }
-.days .date b { display: block; font: 500 1.5rem/1.2 var(--serif); color: var(--olive); }
+.days .date b { display: block; font: 500 1.5rem/1.2 var(--serif); color: var(--olive-text); }
 .days .title { font: 500 1.35rem/1.2 var(--serif); }
 .days p { margin: 0; }
 .days details p { padding: 0 0 1.25rem 4.5rem; }
 .days details p + p { margin-top: -.5rem; }
 .days strong { font-weight: 500; }
-.days .wedding { background: var(--sand); border-radius: var(--radius); padding: 0 1rem; margin: .5rem -1rem; border-bottom: 0; }
+.days .wedding { background: var(--butter-soft); border-radius: var(--radius); padding: 0 1rem; margin: .5rem -1rem; border-bottom: 0; }
 .days .timeline { max-width: none; margin: -.5rem 0 .5rem; }
 .days .timeline li { grid-template-columns: 3.5rem 1fr; padding: .75rem 0; border-color: rgba(0,0,0,.08); }
 .days .timeline .time { font-size: 1.35rem; }
 
 /* ---------- Who's there chart ---------- */
-.demo-note { text-align: center; font-size: .85rem; color: var(--olive); background: var(--sand); border-radius: 999px; padding: .35rem 1rem; margin: 0 auto 1rem; width: fit-content; }
+.demo-note { text-align: center; font-size: .85rem; color: var(--olive-text); background: var(--butter-soft); border-radius: 999px; padding: .35rem 1rem; margin: 0 auto 1rem; width: fit-content; }
 .chart-wrap { overflow-x: auto; margin: 0 -1.25rem; padding: 0 1.25rem; -webkit-overflow-scrolling: touch; }
 .chart {
   display: grid;
@@ -220,7 +225,7 @@ section > .note { text-align: center; }
 .chart .hd { text-align: center; color: var(--muted); line-height: 1.15; padding: .3rem 0; z-index: 1; }
 .chart .hd b { display: block; font-weight: 500; color: var(--ink); font-size: .85rem; }
 .chart .month { grid-column: 1; position: sticky; left: 0; z-index: 2; align-self: stretch; display: flex; align-items: center; background: var(--bg); color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
-.chart .count { text-align: center; color: var(--olive); font-weight: 500; padding-bottom: .5rem; z-index: 1; }
+.chart .count { text-align: center; color: var(--olive-text); font-weight: 500; padding-bottom: .5rem; z-index: 1; }
 .chart .count.zero { color: transparent; }
 .chart .label { grid-column: 1; position: sticky; left: 0; background: var(--bg); padding: .4rem .5rem .4rem 0; z-index: 2;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .88rem; }
@@ -228,8 +233,8 @@ section > .note { text-align: center; }
 .chart .label, .chart .month { box-shadow: -1.25rem 0 0 var(--bg); }
 .chart .label small { color: var(--muted); }
 .chart .bar { height: 1.15rem; border-radius: 999px; background: var(--sea-light); margin: 0 2px; z-index: 1; }
-.chart .bar.alt { background: #CBD0B8; }
-.chart .wed { background: var(--sand); border-radius: 8px; z-index: 0; align-self: stretch; }
+.chart .bar.alt { background: var(--sage); }
+.chart .wed { background: var(--butter-soft); border-radius: 8px; z-index: 0; align-self: stretch; }
 
 .flights { margin: 1.25rem 0 0; }
 .flights summary { cursor: pointer; color: var(--sea); font-weight: 500; }
@@ -260,7 +265,7 @@ section > .note { text-align: center; }
 .choice legend { font-weight: 500; font-size: .95rem; padding: 0; margin-bottom: .4rem; }
 .choice label { display: flex; align-items: center; gap: .5rem; font-weight: 400; border: 1px solid var(--line); border-radius: 999px; padding: .5rem 1rem; cursor: pointer; }
 .choice input { width: auto; min-height: 0; accent-color: var(--sea); -webkit-appearance: radio; appearance: auto; margin: 0; }
-.choice label:has(input:checked) { border-color: var(--sea); background: #EEF3F5; }
+.choice label:has(input:checked) { border-color: var(--sea); background: #EDF6FB; }
 .if-yes { display: grid; gap: 1.1rem; }
 /* Let the fields shrink with the card on narrow phones instead of spilling over its edge */
 .form, .if-yes, .trip, .form .row label { grid-template-columns: minmax(0, 1fr); }
@@ -275,7 +280,7 @@ section > .note { text-align: center; }
 .form input.invalid { border-color: #A3442E; }
 .hp { position: absolute; left: -9999px; }
 .status { margin: 0; font-size: .95rem; }
-.status.ok { color: var(--olive); }
+.status.ok { color: var(--olive-text); }
 .status.err { color: #A3442E; }
 #people-err, #share-err { flex-basis: 100%; font-size: .9rem; }
 #people.invalid label, #share.invalid label { border-color: #A3442E; }
@@ -284,12 +289,12 @@ section > .note { text-align: center; }
 /* Dress code */
 .lead { text-align: center; max-width: 30rem; margin: 0 auto 2rem; }
 .swatch-title { text-align: center; font-weight: 500; font-size: .95rem; margin-bottom: .9rem; }
-.swatches { list-style: none; padding: 0; margin: 0 auto 2rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem .9rem; }
+.swatches { list-style: none; padding: 0; margin: 0 auto 2rem; max-width: 18rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem .9rem; }
 .swatches li { display: grid; justify-items: center; gap: .4rem; font-size: .8rem; color: var(--muted); width: 3.6rem; text-align: center; }
 .swatches li::before { content: ""; width: 3rem; height: 3rem; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
 .tips { max-width: 30rem; margin: 0 auto 1.25rem; padding-left: 1.2rem; }
 .tips li { margin-bottom: .5rem; }
-.tips li::marker { color: var(--olive); }
+.tips li::marker { color: var(--sand); }
 
 /* Gifts */
 .gifts p { font-family: var(--serif); font-size: 1.4rem; line-height: 1.4; text-align: center; margin-top: 1.5rem; }
@@ -317,7 +322,7 @@ section > .note { text-align: center; }
   /* Programme: the whole week at a glance, one card per day (app.js keeps them open) */
   .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 0; }
   .days > li, .days .wedding { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.75rem; margin: 0; }
-  .days .wedding { background: var(--sand); border-color: var(--sand); }
+  .days .wedding { background: var(--butter-soft); border-color: var(--butter); }
   .days summary { grid-template-columns: 3.5rem 1fr; padding: 0 0 1rem; cursor: default; }
   .days summary::after { display: none; }
   .days .title { font-size: 1.5rem; }
