@@ -322,6 +322,8 @@ section > .note { text-align: center; }
 .status button { font: inherit; color: var(--sea); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 
 /* Dress code */
+/* The dress code itself: same font as the heading, a step smaller */
+.style { font: 500 1.9rem/1.2 var(--serif); text-align: center; margin: 1.25rem 0 1.75rem; }
 .lead { text-align: center; max-width: 30rem; margin: 0 auto 2rem; }
 .swatch-title { text-align: center; font-weight: 500; font-size: .95rem; margin-bottom: .9rem; }
 .swatches { list-style: none; padding: 0; margin: 0 auto 2rem; width: 100%; max-width: 21rem; display: flex; justify-content: center; gap: .6rem; }
