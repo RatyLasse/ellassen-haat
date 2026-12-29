@@ -403,7 +403,7 @@ section > .note { text-align: center; }
 /* Drafts only Ella & Lasse see (their own invite link sets .couple on <html>) */
 html:not(.couple) .couple-only, .couple .guests-only { display: none !important; }
 .only-us { max-width: 30rem; margin: .75rem auto 1.5rem; padding: .75rem 1rem; border: 1px dashed var(--sea); border-radius: var(--radius); color: var(--sea); font-size: .95rem; text-align: center; text-wrap: balance; }
-@media (min-width: 1000px) { html:not(.couple) .days { display: block; max-width: 30rem; margin: 0 auto; } html:not(.couple) #pukukoodi { display: block; } }
+@media (min-width: 1000px) { html:not(.couple) .days { display: block; max-width: 30rem; margin: 0 auto; } }
 
 .deadline { text-align: center; margin: 2rem 0 0; }
 #vieraat > .deadline + .btn { margin-top: 1rem; }
