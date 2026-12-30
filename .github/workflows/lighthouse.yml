@@ -7,7 +7,7 @@ jobs:
   lighthouse:
     runs-on: ubuntu-latest
     env:
-      URL: https://ratylasse.github.io/ellassen-haat/
+      URL: https://ellasse.fi/
     steps:
       - name: Run Lighthouse (3× mobile, 1× desktop)
         run: |

@@ -23,7 +23,7 @@
  */
 // The site's address. If it changes: edit this line, save, and choose Häät → Päivitä kutsulinkit in the sheet.
 // The codes stay the same, only the links are rewritten.
-const SITE_URL = 'https://ratylasse.github.io/ellassen-haat/';
+const SITE_URL = 'https://ellasse.fi/';
 // Links look like …/#matti-ja-ida-x7k2p. A code typed by hand in another shape gets #kutsu= in front,
 // so the site can still tell it apart from its section links. Same rule as BARE_CODE in app.js.
 const BARE_CODE = /^(?:[a-z0-9-]+-[a-hjkmnp-z2-9]{5}|[a-hjkmnp-z2-9]{10})$/;

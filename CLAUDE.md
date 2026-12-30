@@ -1,6 +1,6 @@
 # Ella & Lasse's wedding website
 
-Live site: https://ratylasse.github.io/ellassen-haat/
+Live site: https://ellasse.fi/ (domain and DNS at Nordweb, hosting on GitHub Pages; the old ratylasse.github.io/ellassen-haat address redirects there)
 
 Ella and Lasse (non-technical) change this site by chatting. Talk to them in plain, friendly language: no jargon, no code in replies unless asked. Reply in the language they write in.
 

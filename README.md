@@ -1,6 +1,6 @@
 # Ella & Lasse · 11.6.2027 · Trogir
 
-**Live site:** https://ratylasse.github.io/ellassen-haat/
+**Live site:** https://ellasse.fi/
 
 ## Changing the site
 
