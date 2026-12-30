@@ -68,16 +68,14 @@ function contacts_() {
     .filter((c) => c.name && c.phone);
 }
 
-// First names plus a random ending, e.g. "risto-ja-kaija-x7k2p". The ending keeps the links impossible to guess.
+// At most two first names plus a random ending, e.g. "matti-ja-ida-x7k2p" or "saga-m4t9w". The ending keeps the links impossible to guess.
 function newCode_(name, avec) {
   const abc = 'abcdefghjkmnpqrstuvwxyz23456789';
   const random = (n) => Array.from({ length: n }, () => abc[Math.floor(Math.random() * abc.length)]).join('');
   const names = [...split_(name), ...split_(avec)]
     .map((s) => s.split(/\s+/)[0].toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, '')) // ä → a, ö → o
-    .filter(Boolean);
-  if (!names.length) return random(10);
-  const last = names.pop();
-  return (names.length ? names.join('-') + '-ja-' : '') + last + '-' + random(5);
+    .filter(Boolean).slice(0, 2);
+  return names.length ? names.join('-ja-') + '-' + random(5) : random(10);
 }
 
 /**
