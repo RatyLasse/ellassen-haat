@@ -21,6 +21,8 @@
  * The "Yhteystiedot" sheet holds your phone numbers. The site shows them in the footer only to
  * guests who open their invite link, so the numbers never sit in the public code on GitHub.
  */
+// The site's address. If it changes: edit this line, save, and choose Häät → Päivitä kutsulinkit in the sheet.
+// The codes stay the same, only the links are rewritten.
 const SITE_URL = 'https://ratylasse.github.io/ellassen-haat/';
 const SHEET = 'Vieraat';
 const COLS = {
@@ -66,15 +68,21 @@ function contacts_() {
     .filter((c) => c.name && c.phone);
 }
 
-function newCode_() {
+// First names plus a random ending, e.g. "risto-ja-kaija-x7k2p". The ending keeps the links impossible to guess.
+function newCode_(name, avec) {
   const abc = 'abcdefghjkmnpqrstuvwxyz23456789';
-  let c = '';
-  for (let i = 0; i < 10; i++) c += abc[Math.floor(Math.random() * abc.length)];
-  return c;
+  const random = (n) => Array.from({ length: n }, () => abc[Math.floor(Math.random() * abc.length)]).join('');
+  const names = [...split_(name), ...split_(avec)]
+    .map((s) => s.split(/\s+/)[0].toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, '')) // ä → a, ö → o
+    .filter(Boolean);
+  if (!names.length) return random(10);
+  const last = names.pop();
+  return (names.length ? names.join('-') + '-ja-' : '') + last + '-' + random(5);
 }
 
 /**
- * Fills in a code and invite link for every row that has a name but no link yet.
+ * Gives every row that has a name but no code a new code, and keeps every invite link in step with
+ * its code and SITE_URL. An existing code never changes; to get a new one, empty the Koodi cell.
  * Writes only the link and code columns, and one run at a time, so names typed
  * quickly one after another are never overwritten.
  */
@@ -86,15 +94,21 @@ function fillLinks() {
     const n = sh.getLastRow() - 1;
     if (n < 1) return;
     const names = sh.getRange(2, col('name'), n, 1).getValues();
+    const avecs = sh.getRange(2, col('avec'), n, 1).getValues();
     const linkRange = sh.getRange(2, col('link'), n, 1);
     const codeRange = sh.getRange(2, col('code'), n, 1);
     const links = linkRange.getValues();
     const codes = codeRange.getValues();
     let changed = false;
     names.forEach((r, i) => {
-      if (String(r[0]).trim() && !codes[i][0]) {
-        codes[i][0] = newCode_();
-        links[i][0] = SITE_URL + '#k=' + codes[i][0];
+      if (!String(r[0]).trim()) return;
+      if (!codes[i][0]) {
+        codes[i][0] = newCode_(r[0], avecs[i][0]);
+        changed = true;
+      }
+      const link = SITE_URL + '#k=' + codes[i][0];
+      if (links[i][0] !== link) {
+        links[i][0] = link;
         changed = true;
       }
     });
@@ -113,7 +127,7 @@ function onEdit(e) {
 }
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Häät').addItem('Luo puuttuvat kutsulinkit', 'fillLinks').addToUi();
+  SpreadsheetApp.getUi().createMenu('Häät').addItem('Päivitä kutsulinkit', 'fillLinks').addToUi();
   sheet_();
   contacts_();
 }
