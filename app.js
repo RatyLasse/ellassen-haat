@@ -36,9 +36,9 @@ const withIsoDates = (o) => ({ ...o, arrive: isoDate(o.arrive), depart: isoDate(
   else if (days === 0) el.textContent = 'Tänään!';
 })();
 
-// ---------- Invite code from the link (#k=…), remembered on this device ----------
+// ---------- Invite code from the link (#kutsu=…, earlier #k=…), remembered on this device ----------
 const code = (() => {
-  const m = location.hash.match(/k=([\w-]+)/);
+  const m = location.hash.match(/^#(?:kutsu|k)=([\w-]+)/);
   if (m) {
     localStorage.setItem(KEY, m[1]);
     history.replaceState(null, '', location.pathname);

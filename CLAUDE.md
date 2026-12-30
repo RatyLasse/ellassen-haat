@@ -73,4 +73,4 @@ Dinner restaurant, exact times, who stays at Palmezzo, prices, airport transfers
 
 ## Guest data
 
-Guest answers live in a Google Sheet owned by Ella & Lasse, never in this repo. The sheet is their admin view. One row = one invitation. Typing a name creates a personal invite link (#k=code); guests RSVP and edit only through their link, and only link holders see the guest list. Ella & Lasse can edit or delete rows directly. The repo is public (GitHub Pages needs that on the free plan), so never commit private guest info.
+Guest answers live in a Google Sheet owned by Ella & Lasse, never in this repo. The sheet is their admin view. One row = one invitation. Typing a name creates a personal invite link (#kutsu=code; old #k=code links still work); guests RSVP and edit only through their link, and only link holders see the guest list. Ella & Lasse can edit or delete rows directly. The repo is public (GitHub Pages needs that on the free plan), so never commit private guest info.

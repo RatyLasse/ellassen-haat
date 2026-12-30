@@ -105,7 +105,7 @@ function fillLinks() {
         codes[i][0] = newCode_(r[0], avecs[i][0]);
         changed = true;
       }
-      const link = SITE_URL + '#k=' + codes[i][0];
+      const link = SITE_URL + '#kutsu=' + codes[i][0];
       if (links[i][0] !== link) {
         links[i][0] = link;
         changed = true;
