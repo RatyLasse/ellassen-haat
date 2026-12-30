@@ -72,7 +72,8 @@ function contacts_() {
 function newCode_(name, avec) {
   const abc = 'abcdefghjkmnpqrstuvwxyz23456789';
   const random = (n) => Array.from({ length: n }, () => abc[Math.floor(Math.random() * abc.length)]).join('');
-  const names = [...split_(name), ...split_(avec)]
+  const avecs = split_(avec);
+  const names = [...split_(name), ...(avecs.length === 1 ? avecs : [])] // several avecs = a family: main guest only
     .map((s) => s.split(/\s+/)[0].toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, '')) // ä → a, ö → o
     .filter(Boolean).slice(0, 2);
   return names.length ? names.join('-ja-') + '-' + random(5) : random(10);
