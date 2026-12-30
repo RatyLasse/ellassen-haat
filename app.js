@@ -40,10 +40,15 @@ const withIsoDates = (o) => ({ ...o, arrive: isoDate(o.arrive), depart: isoDate(
 // A bare code is told apart from section links by its shape: a five-character ending, or ten random characters (codes
 // from before the names). Keep the shape the same as BARE_CODE in apps-script.gs.
 const BARE_CODE = /^(?:[a-z0-9-]+-[a-hjkmnp-z2-9]{5}|[a-hjkmnp-z2-9]{10})$/;
-const code = (() => {
+const codeInLink = () => {
   const hash = location.hash.slice(1);
   const keyed = hash.match(/^(?:kutsu|k)=([\w-]+)/);
-  const found = keyed ? keyed[1] : BARE_CODE.test(hash) && !document.getElementById(hash) ? hash : '';
+  return keyed ? keyed[1] : BARE_CODE.test(hash) && !document.getElementById(hash) ? hash : '';
+};
+// An invite link opened in a tab that already shows the site only changes the #: load the page again to use it.
+addEventListener('hashchange', () => { if (codeInLink()) location.reload(); });
+const code = (() => {
+  const found = codeInLink();
   if (found) {
     localStorage.setItem(KEY, found);
     history.replaceState(null, '', location.pathname);
