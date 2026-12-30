@@ -36,11 +36,16 @@ const withIsoDates = (o) => ({ ...o, arrive: isoDate(o.arrive), depart: isoDate(
   else if (days === 0) el.textContent = 'Tänään!';
 })();
 
-// ---------- Invite code from the link (#kutsu=…, earlier #k=…), remembered on this device ----------
+// ---------- Invite code from the link (#matti-ja-ida-x7k2p, earlier #k=…), remembered on this device ----------
+// A bare code is told apart from section links by its shape: a five-character ending, or ten random characters (codes
+// from before the names). Keep the shape the same as BARE_CODE in apps-script.gs.
+const BARE_CODE = /^(?:[a-z0-9-]+-[a-hjkmnp-z2-9]{5}|[a-hjkmnp-z2-9]{10})$/;
 const code = (() => {
-  const m = location.hash.match(/^#(?:kutsu|k)=([\w-]+)/);
-  if (m) {
-    localStorage.setItem(KEY, m[1]);
+  const hash = location.hash.slice(1);
+  const keyed = hash.match(/^(?:kutsu|k)=([\w-]+)/);
+  const found = keyed ? keyed[1] : BARE_CODE.test(hash) && !document.getElementById(hash) ? hash : '';
+  if (found) {
+    localStorage.setItem(KEY, found);
     history.replaceState(null, '', location.pathname);
   }
   return localStorage.getItem(KEY);

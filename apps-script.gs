@@ -24,6 +24,9 @@
 // The site's address. If it changes: edit this line, save, and choose Häät → Päivitä kutsulinkit in the sheet.
 // The codes stay the same, only the links are rewritten.
 const SITE_URL = 'https://ratylasse.github.io/ellassen-haat/';
+// Links look like …/#matti-ja-ida-x7k2p. A code typed by hand in another shape gets #kutsu= in front,
+// so the site can still tell it apart from its section links. Same rule as BARE_CODE in app.js.
+const BARE_CODE = /^(?:[a-z0-9-]+-[a-hjkmnp-z2-9]{5}|[a-hjkmnp-z2-9]{10})$/;
 const SHEET = 'Vieraat';
 const COLS = {
   name: 'Nimi', link: 'Kutsulinkki', attending: 'Tulossa', people: 'Tulijat', avec: 'Avec', share: 'Näkyvyys',
@@ -105,7 +108,7 @@ function fillLinks() {
         codes[i][0] = newCode_(r[0], avecs[i][0]);
         changed = true;
       }
-      const link = SITE_URL + '#kutsu=' + codes[i][0];
+      const link = SITE_URL + (BARE_CODE.test(codes[i][0]) ? '#' : '#kutsu=') + codes[i][0];
       if (links[i][0] !== link) {
         links[i][0] = link;
         changed = true;
